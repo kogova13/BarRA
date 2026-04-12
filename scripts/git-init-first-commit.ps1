@@ -19,6 +19,11 @@ function Resolve-GitExe {
     foreach ($p in $candidates) {
         if ($p -and (Test-Path -LiteralPath $p)) { return $p }
     }
+    $ghd = Join-Path $env:LOCALAPPDATA "GitHubDesktop"
+    if (Test-Path -LiteralPath $ghd) {
+        $ghGit = & where.exe /r $ghd git.exe 2>$null | Select-Object -First 1
+        if ($ghGit) { return $ghGit.Trim() }
+    }
     return $null
 }
 
