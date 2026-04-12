@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_appearance">Appearance</string>
+    <string name="settings_theme">Theme</string>
+    <string name="settings_theme_light">Light</string>
+    <string name="settings_theme_dark">Dark</string>
+    <string name="settings_theme_system">System</string>
+    <string name="settings_dynamic_colors">Dynamic colors</string>
+    <string name="settings_dynamic_colors_sub">Use wallpaper colors (Android 12+)</string>
+    <string name="settings_dynamic_colors_unsupported">Requires Android 12 or newer</string>
+    <string name="settings_glass">Glass effect</string>
+    <string name="settings_glass_sub">Translucent navigation and soft background</string>
+    <string name="settings_language">Language</string>
+    <string name="settings_language_sub">App interface (restart may be needed on some devices)</string>
+    <string name="locale_system">System default</string>
+    <string name="locale_en">English</string>
+    <string name="locale_ru">Русский</string>
+    <string name="locale_fr">Français</string>
+    <string name="locale_es">Español</string>
+    <string name="settings_units">Units</string>
+    <string name="settings_pressure">Pressure</string>
+    <string name="settings_altitude">Altitude</string>
+    <string name="unit_hpa">hPa</string>
+    <string name="unit_mmhg">mmHg</string>
+    <string name="unit_inhg">inHg</string>
+    <string name="unit_m">m</string>
+    <string name="unit_ft">ft</string>
+    <string name="settings_sensors">Sensors</string>
+    <string name="settings_polling">Polling</string>
+    <string name="polling_low">Low</string>
+    <string name="polling_high">High</string>
+    <string name="settings_trends_chart">Trends &amp; chart</string>
+    <string name="settings_trends_chart_sub">Home chart &amp; trend interval (hours)</string>
+    <string name="settings_filters_row_title">Sensor filters</string>
+    <string name="settings_filters_row_sub">Median, IIR, shock, baro smoothing</string>
+    <string name="settings_advanced_row_title">Advanced (testing)</string>
+    <string name="settings_advanced_row_sub">Extra altitude display smoothing</string>
+    <string name="filters_title">Sensor filters</string>
+    <string name="filters_alt_branch_hint">Altitude branch — median, IIR, shock (height, calibrations; rope uses the same altitude).</string>
+    <string name="filters_median">Median window (samples)</string>
+    <string name="filters_iir_alt">IIR α (altitude) = %1$.2f</string>
+    <string name="filters_shock">Shock threshold = %1$.1f m/s²</string>
+    <string name="filters_baro_branch_hint">Baro branch — slow IIR on the same median output (main pressure &amp; weather trend).</string>
+    <string name="filters_iir_baro">Slow IIR α (baro) = %1$.3f</string>
+    <string name="filters_baro_max_slope">Baro max |dP/dt| = %1$.2f hPa/s (after median)</string>
+    <string name="filters_baro_stationary_tol">Stationary |‖a‖−g| ≤ %1$.2f m/s²</string>
+    <string name="filters_baro_freeze_moving">Freeze Baro input while moving</string>
+    <string name="filters_baro_freeze_moving_sub">Hold last value until the device is steady (reduces squeeze while walking).</string>
+    <string name="filters_baro_moving_slope_factor">Moving slope factor = %1$.2f (× max |dP/dt| when not stationary)</string>
+    <string name="content_desc_back">Back</string>
+    <string name="advanced_title">Advanced</string>
+    <string name="advanced_subtitle">EMA on displayed altitude (meters) for UI only. α = 1 → no extra smoothing; lower → smoother.</string>
+    <string name="advanced_baro_ema">Baro mode — altitude subtitle α = %1$.2f</string>
+    <string name="advanced_alt_ema">Alt mode — altitude hero α = %1$.2f</string>
+</resources>

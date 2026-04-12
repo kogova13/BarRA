@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rope_section_building">Building</string>
+    <string name="rope_building_name_hint">Building name</string>
+    <string name="rope_save">Save</string>
+    <string name="rope_load">Load</string>
+    <string name="rope_roof">Roof</string>
+    <string name="rope_point">Point</string>
+    <string name="rope_floor_plus">Floor +</string>
+    <string name="rope_tech_floor">Tech floor</string>
+    <string name="rope_sound">Sound</string>
+    <string name="rope_lock">Lock</string>
+    <string name="rope_info_title">Info</string>
+    <string name="rope_dialog_building_title">Building</string>
+    <string name="rope_dialog_load_title">Choose building</string>
+    <string name="rope_dialog_alarm_title">Approach alarm</string>
+    <string name="rope_alarm_enabled">Enable</string>
+    <string name="rope_alarm_distance">Start at, m</string>
+    <string name="rope_dialog_target_floor">Target floor for alarm</string>
+    <string name="rope_locked">Screen locked (triple-tap button to unlock)</string>
+    <string name="rope_unlocked">Unlocked</string>
+    <string name="rope_recording_section">Session recording</string>
+    <string name="rope_accuracy_note">Note: phone barometer accuracy is limited; 0.2 m in motion needs better sensors/calibration.</string>
+    <string name="rope_tracking_mode">Tracking mode</string>
+    <string name="rope_tracking_mode_hint">Extra altitude smoothing for stable floor display.</string>
+    <string name="rope_high_polling_hint">For tracking, enable High polling in Settings.</string>
+
+    <string name="rope_session_card_title">Session</string>
+    <string name="rope_no_active_session">No active session.</string>
+    <string name="rope_session_active">Active\n%1$s…</string>
+    <string name="rope_start">Start</string>
+    <string name="rope_stop">Stop</string>
+    <string name="rope_background_card_title">Background recording</string>
+    <string name="rope_background_body">Service keeps the barometer pipeline running while the app is in the background.</string>
+    <string name="rope_notif_required">Notification permission required (Android 13+).</string>
+    <string name="rope_bg_start">Start background</string>
+    <string name="rope_bg_stop">Stop background</string>
+    <string name="rope_past_sessions">Past sessions</string>
+    <string name="rope_no_sessions">No sessions yet.</string>
+    <string name="rope_session_samples">%1$d samples · %2$.1f s</string>
+    <string name="rope_no_saved_buildings">No saved buildings</string>
+    <string name="rope_ok">OK</string>
+    <string name="rope_cancel">Cancel</string>
+    <string name="rope_close">Close</string>
+    <string name="rope_meters_format">%1$.1f m</string>
+</resources>

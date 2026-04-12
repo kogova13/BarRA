@@ -1,0 +1,9 @@
+# Copy this file to "local.properties" (same folder) and set sdk.dir to your machine.
+# Android Studio: File → Settings → Languages & Frameworks → Android SDK → "Android SDK Location"
+#
+# Windows (typical):
+# sdk.dir=C:/Users/YOUR_USERNAME/AppData/Local/Android/Sdk
+#
+# Or set environment variable ANDROID_HOME to that folder (Gradle also picks it up).
+
+sdk.dir=C:/Users/YOUR_USERNAME/AppData/Local/Android/Sdk

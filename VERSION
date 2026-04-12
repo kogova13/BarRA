@@ -1,0 +1,15 @@
+# Зафиксированная точка отката (baseline)
+# Формат: ключ = значение
+
+VERSION_NAME=0.2.0
+VERSION_CODE=1
+SNAPSHOT_DATE=2026-04-12
+SNAPSHOT_LABEL=git-ready-filters-i18n-baro-limiter
+
+# Первый коммит и тег (после установки Git for Windows):
+#   pwsh .\scripts\git-init-first-commit.ps1
+# Или вручную: git init -b main && git add -A && git commit && git tag -a v0.2.0 -m "..."
+# Удалённый репозиторий: git remote add origin <url> && git push -u origin main --tags
+
+# Старый baseline 0.1.0 (до Git): см. snapshots/BarRa-0.1.0-baseline-20260411-src.zip
+# Откат по тегу: git checkout v0.2.0

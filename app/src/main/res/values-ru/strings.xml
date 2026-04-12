@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Главная</string>
+    <string name="nav_rope">Верёвка</string>
+    <string name="nav_log">Журнал</string>
+    <string name="nav_settings">Настройки</string>
+    <string name="top_title_home">BarRa</string>
+    <string name="top_title_rope">Верёвка</string>
+    <string name="top_title_log">Журнал</string>
+    <string name="top_title_settings">Настройки</string>
+</resources>

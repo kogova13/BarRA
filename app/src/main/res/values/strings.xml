@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">BarRa</string>
+    <string name="recording_notification_channel_name">Background recording</string>
+    <string name="recording_notification_channel_description">Keeps barometer logging while the app is in the background</string>
+    <string name="recording_notification_title">BarRa recording</string>
+    <string name="recording_notification_text">Sensors and log pipeline are active</string>
+    <string name="recording_notification_stop">Stop</string>
+
+    <string name="nav_home">Home</string>
+    <string name="nav_rope">Rope</string>
+    <string name="nav_log">Log</string>
+    <string name="nav_settings">Settings</string>
+    <string name="top_title_home">BarRa</string>
+    <string name="top_title_rope">Rope</string>
+    <string name="top_title_log">Log</string>
+    <string name="top_title_settings">Settings</string>
+</resources>

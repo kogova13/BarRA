@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rope_section_building">Edificio</string>
+    <string name="rope_building_name_hint">Nombre del edificio</string>
+    <string name="rope_save">Guardar</string>
+    <string name="rope_load">Cargar</string>
+    <string name="rope_roof">Azotea</string>
+    <string name="rope_point">Punto</string>
+    <string name="rope_floor_plus">Piso +</string>
+    <string name="rope_tech_floor">Piso técnico</string>
+    <string name="rope_sound">Sonido</string>
+    <string name="rope_lock">Bloqueo</string>
+    <string name="rope_info_title">Info</string>
+    <string name="rope_dialog_building_title">Edificio</string>
+    <string name="rope_dialog_load_title">Elegir edificio</string>
+    <string name="rope_dialog_alarm_title">Alarma de aproximación</string>
+    <string name="rope_alarm_enabled">Activar</string>
+    <string name="rope_alarm_distance">Empezar a, m</string>
+    <string name="rope_dialog_target_floor">Piso objetivo de la alarma</string>
+    <string name="rope_locked">Pantalla bloqueada (triple toque para desbloquear)</string>
+    <string name="rope_unlocked">Desbloqueado</string>
+    <string name="rope_recording_section">Grabación de sesión</string>
+    <string name="rope_accuracy_note">Nota: el barómetro del teléfono es limitado; 0,2 m en movimiento requiere mejores sensores.</string>
+    <string name="rope_tracking_mode">Modo seguimiento</string>
+    <string name="rope_tracking_mode_hint">Suavizado extra de altitud para un piso estable.</string>
+    <string name="rope_high_polling_hint">Para seguimiento, activa muestreo alto en Ajustes.</string>
+
+    <string name="rope_session_card_title">Sesión</string>
+    <string name="rope_no_active_session">No hay sesión activa.</string>
+    <string name="rope_session_active">Activa\n%1$s…</string>
+    <string name="rope_start">Iniciar</string>
+    <string name="rope_stop">Detener</string>
+    <string name="rope_background_card_title">Grabación en segundo plano</string>
+    <string name="rope_background_body">El servicio mantiene el pipeline del barómetro en segundo plano.</string>
+    <string name="rope_notif_required">Se necesita permiso de notificaciones (Android 13+).</string>
+    <string name="rope_bg_start">Iniciar segundo plano</string>
+    <string name="rope_bg_stop">Detener segundo plano</string>
+    <string name="rope_past_sessions">Sesiones anteriores</string>
+    <string name="rope_no_sessions">Aún no hay sesiones.</string>
+    <string name="rope_session_samples">%1$d muestras · %2$.1f s</string>
+    <string name="rope_no_saved_buildings">No hay edificios guardados</string>
+    <string name="rope_ok">OK</string>
+    <string name="rope_cancel">Cancelar</string>
+    <string name="rope_close">Cerrar</string>
+    <string name="rope_meters_format">%1$.1f m</string>
+</resources>

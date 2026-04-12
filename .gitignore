@@ -1,0 +1,21 @@
+/.gradle/
+/build/
+**/build/
+/.idea/
+*.iml
+/local.properties
+.DS_Store
+captures/
+*.apk
+*.ap_
+*.aab
+*.dex
+*.class
+.kotlin/
+
+# Local full-tree zip backups (large)
+/snapshots/*.zip
+
+*.log
+.cxx/
+.externalNativeBuild/

@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="nav_home">Inicio</string>
+    <string name="nav_rope">Cuerda</string>
+    <string name="nav_log">Registro</string>
+    <string name="nav_settings">Ajustes</string>
+    <string name="top_title_home">BarRa</string>
+    <string name="top_title_rope">Cuerda</string>
+    <string name="top_title_log">Registro</string>
+    <string name="top_title_settings">Ajustes</string>
+</resources>

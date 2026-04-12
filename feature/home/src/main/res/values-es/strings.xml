@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_title">BarRa</string>
+    <string name="home_pressure_unit_hpa">hPa</string>
+    <string name="home_pressure_unit_mmhg">mmHg</string>
+    <string name="home_pressure_unit_inhg">inHg</string>
+    <string name="home_altitude_m_format">%1$.1f m</string>
+    <string name="home_altitude_whole_m">%1$d m</string>
+    <string name="home_altitude_whole_ft">%1$d ft</string>
+    <string name="home_uncalibrated_alt">Calibra MSL o AGL</string>
+    <string name="home_waiting">…</string>
+    <string name="home_msl">MSL</string>
+    <string name="home_agl">AGL</string>
+    <string name="home_mode_baro">Baro</string>
+    <string name="home_mode_alt">Alt</string>
+    <string name="home_alt_unit_m">m</string>
+    <string name="home_alt_unit_ft">ft</string>
+    <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
+    <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f m / %3$dh</string>
+    <string name="home_chart_collecting">Recopilando datos…</string>
+    <string name="home_shock_warning">Posible vibración — muestra poco fiable</string>
+    <string name="home_content_desc_inc_interval">Aumentar intervalo</string>
+    <string name="home_content_desc_dec_interval">Reducir intervalo</string>
+    <string name="home_content_desc_refresh_chart">Actualizar gráfico</string>
+    <string name="home_content_desc_pressure_arc">Indicador de presión</string>
+    <string name="home_arc_weather_decor">Indicador decorativo de tendencia</string>
+
+    <string name="calib_msl_title">Calibración MSL</string>
+    <string name="calib_msl_tab_manual">Manual</string>
+    <string name="calib_msl_tab_open_meteo">Open‑Meteo</string>
+    <string name="calib_msl_tab_metar">METAR</string>
+    <string name="calib_msl_current_row" formatted="false">Actual: %1$s</string>
+    <string name="calib_msl_station_row" formatted="false">Estación (filtro): %1$s</string>
+    <string name="calib_msl_proposed_row" formatted="false">Propuesto: %1$s</string>
+    <string name="calib_msl_delta_row" formatted="false">Δ: %1$s</string>
+    <string name="calib_msl_source_current" formatted="false">Fuente (actual): %1$s</string>
+    <string name="calib_msl_source_proposed" formatted="false">Fuente (tras aplicar): %1$s</string>
+    <string name="calib_msl_filter_version" formatted="false">Versión filtro: %1$d</string>
+    <string name="calib_msl_manual_hint">Presión MSL, hPa</string>
+    <string name="calib_lat">Latitud</string>
+    <string name="calib_lon">Longitud</string>
+    <string name="calib_use_location">Ubicación del dispositivo</string>
+    <string name="calib_fetch_open_meteo">Obtener Open‑Meteo</string>
+    <string name="calib_fetch_metar">Obtener METAR</string>
+    <string name="calib_icao_hint">OACI (3–4)</string>
+    <string name="calib_bad_coords">Coordenadas no válidas</string>
+    <string name="calib_bad_icao">Introduzca OACI de 3–4 caracteres</string>
+    <string name="calib_apply">Aplicar</string>
+    <string name="calib_cancel">Cancelar</string>
+    <string name="calib_close">Cerrar</string>
+
+    <string name="calib_agl_title">Calibración AGL</string>
+    <string name="calib_agl_no_meta">Sin calibración AGL activa (ObjectBase)</string>
+    <string name="calib_agl_time" formatted="false">Establecido: %1$s</string>
+    <string name="calib_agl_method_row" formatted="false">Método: %1$s</string>
+    <string name="calib_agl_gps_row" formatted="false">GPS: %1$s</string>
+    <string name="calib_agl_dem_row" formatted="false">DEM: %1$s</string>
+    <string name="calib_agl_dem_hint">DEM+MET.no: ajuste suave del cero ~0,3 hPa/h</string>
+    <string name="calib_agl_dem_metno">DEM+MET.no</string>
+    <string name="calib_agl_zero_here">Cero aquí</string>
+    <string name="calib_agl_reset">Restablecer AGL</string>
+    <string name="calib_agl_dem_failed">Falló alineación DEM+MET.no</string>
+    <string name="calib_agl_method_here">Aquí</string>
+    <string name="calib_agl_method_dem">DEM+MET.no</string>
+</resources>

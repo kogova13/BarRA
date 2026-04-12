@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_title">BarRa</string>
+    <string name="home_pressure_unit_hpa">hPa</string>
+    <string name="home_pressure_unit_mmhg">mmHg</string>
+    <string name="home_pressure_unit_inhg">inHg</string>
+    <string name="home_altitude_m_format">%1$.1f m</string>
+    <string name="home_altitude_whole_m">%1$d m</string>
+    <string name="home_altitude_whole_ft">%1$d ft</string>
+    <string name="home_uncalibrated_alt">Étalonner MSL ou AGL</string>
+    <string name="home_waiting">…</string>
+    <string name="home_msl">MSL</string>
+    <string name="home_agl">AGL</string>
+    <string name="home_mode_baro">Baro</string>
+    <string name="home_mode_alt">Alt</string>
+    <string name="home_alt_unit_m">m</string>
+    <string name="home_alt_unit_ft">ft</string>
+    <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
+    <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f m / %3$dh</string>
+    <string name="home_chart_collecting">Collecte des données…</string>
+    <string name="home_shock_warning">Chocs possibles — échantillon peu fiable</string>
+    <string name="home_content_desc_inc_interval">Augmenter l’intervalle</string>
+    <string name="home_content_desc_dec_interval">Diminuer l’intervalle</string>
+    <string name="home_content_desc_refresh_chart">Actualiser le graphique</string>
+    <string name="home_content_desc_pressure_arc">Indicateur de pression</string>
+    <string name="home_arc_weather_decor">Indicateur décoratif de tendance</string>
+
+    <string name="calib_msl_title">Étalonnage MSL</string>
+    <string name="calib_msl_tab_manual">Manuel</string>
+    <string name="calib_msl_tab_open_meteo">Open‑Meteo</string>
+    <string name="calib_msl_tab_metar">METAR</string>
+    <string name="calib_msl_current_row" formatted="false">Actuel : %1$s</string>
+    <string name="calib_msl_station_row" formatted="false">Station (filtre) : %1$s</string>
+    <string name="calib_msl_proposed_row" formatted="false">Proposé : %1$s</string>
+    <string name="calib_msl_delta_row" formatted="false">Δ : %1$s</string>
+    <string name="calib_msl_source_current" formatted="false">Source (actuelle) : %1$s</string>
+    <string name="calib_msl_source_proposed" formatted="false">Source (après appliquer) : %1$s</string>
+    <string name="calib_msl_filter_version" formatted="false">Version filtre : %1$d</string>
+    <string name="calib_msl_manual_hint">Pression MSL, hPa</string>
+    <string name="calib_lat">Latitude</string>
+    <string name="calib_lon">Longitude</string>
+    <string name="calib_use_location">Position de l’appareil</string>
+    <string name="calib_fetch_open_meteo">Télécharger Open‑Meteo</string>
+    <string name="calib_fetch_metar">Télécharger METAR</string>
+    <string name="calib_icao_hint">OACI (3–4)</string>
+    <string name="calib_bad_coords">Coordonnées invalides</string>
+    <string name="calib_bad_icao">Saisir OACI sur 3–4 caractères</string>
+    <string name="calib_apply">Appliquer</string>
+    <string name="calib_cancel">Annuler</string>
+    <string name="calib_close">Fermer</string>
+
+    <string name="calib_agl_title">Étalonnage AGL</string>
+    <string name="calib_agl_no_meta">Pas d’étalonnage AGL actif (ObjectBase)</string>
+    <string name="calib_agl_time" formatted="false">Réglé : %1$s</string>
+    <string name="calib_agl_method_row" formatted="false">Méthode : %1$s</string>
+    <string name="calib_agl_gps_row" formatted="false">GPS : %1$s</string>
+    <string name="calib_agl_dem_row" formatted="false">MNT : %1$s</string>
+    <string name="calib_agl_dem_hint">MNT+MET.no : ajustement du zéro ~0,3 hPa/h</string>
+    <string name="calib_agl_dem_metno">MNT+MET.no</string>
+    <string name="calib_agl_zero_here">Zéro ici</string>
+    <string name="calib_agl_reset">Réinitialiser AGL</string>
+    <string name="calib_agl_dem_failed">Alignement MNT+MET.no échoué</string>
+    <string name="calib_agl_method_here">Ici</string>
+    <string name="calib_agl_method_dem">MNT+MET.no</string>
+</resources>

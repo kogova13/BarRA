@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="home_app_title">BarRa</string>
+    <string name="home_pressure_unit_hpa">гПа</string>
+    <string name="home_pressure_unit_mmhg">мм рт.ст.</string>
+    <string name="home_pressure_unit_inhg">д. рт.ст.</string>
+    <string name="home_altitude_m_format">%1$.1f м</string>
+    <string name="home_altitude_whole_m">%1$d м</string>
+    <string name="home_altitude_whole_ft">%1$d фт</string>
+    <string name="home_uncalibrated_alt">Откалибруйте MSL или AGL</string>
+    <string name="home_waiting">…</string>
+    <string name="home_msl">MSL</string>
+    <string name="home_agl">AGL</string>
+    <string name="home_mode_baro">Baro</string>
+    <string name="home_mode_alt">Alt</string>
+    <string name="home_alt_unit_m">м</string>
+    <string name="home_alt_unit_ft">фт</string>
+    <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
+    <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f м / %3$dh</string>
+    <string name="home_chart_collecting">Собираем данные…</string>
+    <string name="home_shock_warning">Возможна тряска — выборка ненадёжна</string>
+    <string name="home_content_desc_inc_interval">Увеличить интервал</string>
+    <string name="home_content_desc_dec_interval">Уменьшить интервал</string>
+    <string name="home_content_desc_refresh_chart">Обновить график</string>
+    <string name="home_content_desc_pressure_arc">Индикатор давления</string>
+    <string name="home_arc_weather_decor">Декоративный знак по тренду давления</string>
+
+    <string name="calib_msl_title">Калибровка MSL</string>
+    <string name="calib_msl_tab_manual">Вручную</string>
+    <string name="calib_msl_tab_open_meteo">Open‑Meteo</string>
+    <string name="calib_msl_tab_metar">METAR</string>
+    <string name="calib_msl_current_row" formatted="false">Текущее: %1$s</string>
+    <string name="calib_msl_station_row" formatted="false">Станция (фильтр): %1$s</string>
+    <string name="calib_msl_proposed_row" formatted="false">Предложенное: %1$s</string>
+    <string name="calib_msl_delta_row" formatted="false">Δ: %1$s</string>
+    <string name="calib_msl_source_current" formatted="false">Источник (текущий): %1$s</string>
+    <string name="calib_msl_source_proposed" formatted="false">Источник (после применения): %1$s</string>
+    <string name="calib_msl_filter_version" formatted="false">Версия фильтра: %1$d</string>
+    <string name="calib_msl_manual_hint">Давление MSL, гПа</string>
+    <string name="calib_lat">Широта</string>
+    <string name="calib_lon">Долгота</string>
+    <string name="calib_use_location">Взять координаты</string>
+    <string name="calib_fetch_open_meteo">Загрузить Open‑Meteo</string>
+    <string name="calib_fetch_metar">Загрузить METAR</string>
+    <string name="calib_icao_hint">ICAO (3–4)</string>
+    <string name="calib_bad_coords">Некорректные координаты</string>
+    <string name="calib_bad_icao">Введите ICAO длиной 3–4 символа</string>
+    <string name="calib_apply">Применить</string>
+    <string name="calib_cancel">Отмена</string>
+    <string name="calib_close">Закрыть</string>
+
+    <string name="calib_agl_title">Калибровка AGL</string>
+    <string name="calib_agl_no_meta">Нет активной калибровки AGL (ObjectBase)</string>
+    <string name="calib_agl_time" formatted="false">Установлено: %1$s</string>
+    <string name="calib_agl_method_row" formatted="false">Метод: %1$s</string>
+    <string name="calib_agl_gps_row" formatted="false">GPS: %1$s</string>
+    <string name="calib_agl_dem_row" formatted="false">DEM: %1$s</string>
+    <string name="calib_agl_dem_hint">DEM+MET.no: плавная подстройка нуля до ~0,3 гПа/ч</string>
+    <string name="calib_agl_dem_metno">DEM+MET.no</string>
+    <string name="calib_agl_zero_here">Установить ноль здесь</string>
+    <string name="calib_agl_reset">Сброс AGL</string>
+    <string name="calib_agl_dem_failed">Не удалось выровнять по DEM+MET.no</string>
+    <string name="calib_agl_method_here">Здесь</string>
+    <string name="calib_agl_method_dem">DEM+MET.no</string>
+</resources>

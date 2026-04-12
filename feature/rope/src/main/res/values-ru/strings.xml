@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="rope_section_building">Здание</string>
+    <string name="rope_building_name_hint">Название здания</string>
+    <string name="rope_save">Сохранить</string>
+    <string name="rope_load">Загрузить</string>
+    <string name="rope_roof">Крыша</string>
+    <string name="rope_point">Точка</string>
+    <string name="rope_floor_plus">Этаж +</string>
+    <string name="rope_tech_floor">Тех. этаж</string>
+    <string name="rope_sound">Звук</string>
+    <string name="rope_lock">Блок</string>
+    <string name="rope_info_title">Инфо</string>
+    <string name="rope_dialog_building_title">Здание</string>
+    <string name="rope_dialog_load_title">Выберите здание</string>
+    <string name="rope_dialog_alarm_title">Сигнал приближения</string>
+    <string name="rope_alarm_enabled">Включить</string>
+    <string name="rope_alarm_distance">Начинать за, м</string>
+    <string name="rope_dialog_target_floor">Целевой этаж для сигнала</string>
+    <string name="rope_locked">Экран заблокирован (3 тапа по кнопке — разблок)</string>
+    <string name="rope_unlocked">Разблокировано</string>
+    <string name="rope_recording_section">Запись сессии</string>
+    <string name="rope_accuracy_note">Проба: барометр ограничен по точности; 0.2 м в движении потребует датчиков/калибровки выше уровня телефона.</string>
+    <string name="rope_tracking_mode">Режим слежения</string>
+    <string name="rope_tracking_mode_hint">Дополнительное сглаживание высоты для устойчивого отображения этажа.</string>
+    <string name="rope_high_polling_hint">Для слежения включите High polling в настройках.</string>
+
+    <string name="rope_session_card_title">Сессия</string>
+    <string name="rope_no_active_session">Нет активной сессии.</string>
+    <string name="rope_session_active">Активна\n%1$s…</string>
+    <string name="rope_start">Старт</string>
+    <string name="rope_stop">Стоп</string>
+    <string name="rope_background_card_title">Фоновая запись</string>
+    <string name="rope_background_body">Сервис держит конвейер барометра при свёрнутом приложении.</string>
+    <string name="rope_notif_required">Нужно разрешение на уведомления (Android 13+).</string>
+    <string name="rope_bg_start">Старт фона</string>
+    <string name="rope_bg_stop">Стоп фона</string>
+    <string name="rope_past_sessions">Прошлые сессии</string>
+    <string name="rope_no_sessions">Пока нет сессий.</string>
+    <string name="rope_session_samples">%1$d сэмплов · %2$.1f с</string>
+    <string name="rope_no_saved_buildings">Нет сохранённых зданий</string>
+    <string name="rope_ok">OK</string>
+    <string name="rope_cancel">Отмена</string>
+    <string name="rope_close">Закрыть</string>
+    <string name="rope_meters_format">%1$.1f м</string>
+</resources>

@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_appearance">Apparence</string>
+    <string name="settings_theme">Thème</string>
+    <string name="settings_theme_light">Clair</string>
+    <string name="settings_theme_dark">Sombre</string>
+    <string name="settings_theme_system">Système</string>
+    <string name="settings_dynamic_colors">Couleurs dynamiques</string>
+    <string name="settings_dynamic_colors_sub">Couleurs du fond d’écran (Android 12+)</string>
+    <string name="settings_dynamic_colors_unsupported">Android 12 ou plus requis</string>
+    <string name="settings_glass">Effet verre</string>
+    <string name="settings_glass_sub">Navigation translucide et fond doux</string>
+    <string name="settings_language">Langue</string>
+    <string name="settings_language_sub">Interface de l’application</string>
+    <string name="locale_system">Langue du système</string>
+    <string name="locale_en">English</string>
+    <string name="locale_ru">Русский</string>
+    <string name="locale_fr">Français</string>
+    <string name="locale_es">Español</string>
+    <string name="settings_units">Unités</string>
+    <string name="settings_pressure">Pression</string>
+    <string name="settings_altitude">Altitude</string>
+    <string name="unit_hpa">hPa</string>
+    <string name="unit_mmhg">mmHg</string>
+    <string name="unit_inhg">inHg</string>
+    <string name="unit_m">m</string>
+    <string name="unit_ft">ft</string>
+    <string name="settings_sensors">Capteurs</string>
+    <string name="settings_polling">Échantillonnage</string>
+    <string name="polling_low">Faible</string>
+    <string name="polling_high">Élevé</string>
+    <string name="settings_trends_chart">Tendances &amp; graphique</string>
+    <string name="settings_trends_chart_sub">Intervalle du graphique et de la tendance (heures)</string>
+    <string name="settings_filters_row_title">Filtres capteurs</string>
+    <string name="settings_filters_row_sub">Médiane, IIR, choc, lissage baro</string>
+    <string name="settings_advanced_row_title">Avancé (tests)</string>
+    <string name="settings_advanced_row_sub">Lissage d’affichage de l’altitude</string>
+    <string name="filters_title">Filtres capteurs</string>
+    <string name="filters_alt_branch_hint">Branche altitude — médiane, IIR, choc (hauteur, calibrations ; corde = même altitude).</string>
+    <string name="filters_median">Fenêtre médiane (échantillons)</string>
+    <string name="filters_iir_alt">IIR α (altitude) = %1$.2f</string>
+    <string name="filters_shock">Seuil de choc = %1$.1f m/s²</string>
+    <string name="filters_baro_branch_hint">Branche baro — IIR lent après médiane (pression et tendance météo).</string>
+    <string name="filters_iir_baro">IIR lent α (baro) = %1$.3f</string>
+    <string name="filters_baro_max_slope">Baro max |dP/dt| = %1$.2f hPa/s (après médiane)</string>
+    <string name="filters_baro_stationary_tol">Repos : |‖a‖−g| ≤ %1$.2f m/s²</string>
+    <string name="filters_baro_freeze_moving">Geler l’entrée Baro en mouvement</string>
+    <string name="filters_baro_freeze_moving_sub">Conserver la dernière valeur jusqu’à immobilité.</string>
+    <string name="filters_baro_moving_slope_factor">Facteur pente en mouvement = %1$.2f (× max |dP/dt|)</string>
+    <string name="content_desc_back">Retour</string>
+    <string name="advanced_title">Avancé</string>
+    <string name="advanced_subtitle">EMA sur l’altitude affichée (m), UI seulement. α = 1 → pas de lissage ; plus bas → plus lisse.</string>
+    <string name="advanced_baro_ema">Mode baro — sous-titre altitude α = %1$.2f</string>
+    <string name="advanced_alt_ema">Mode alt — grande altitude α = %1$.2f</string>
+</resources>
