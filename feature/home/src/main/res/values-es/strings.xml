@@ -18,12 +18,18 @@
     <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
     <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f m / %3$dh</string>
     <string name="home_chart_collecting">Recopilando datos…</string>
+    <string name="home_chart_loading">Cargando gráfico…</string>
+    <string name="home_chart_empty">No hay datos de gráfico para el intervalo seleccionado.</string>
+    <string name="home_chart_error">No se pudo cargar el gráfico.</string>
     <string name="home_shock_warning">Posible vibración — muestra poco fiable</string>
     <string name="home_content_desc_inc_interval">Aumentar intervalo</string>
     <string name="home_content_desc_dec_interval">Reducir intervalo</string>
     <string name="home_content_desc_refresh_chart">Actualizar gráfico</string>
     <string name="home_content_desc_pressure_arc">Indicador de presión</string>
+    <string name="home_a11y_pressure_value">Presión %1$s %2$s</string>
+    <string name="home_a11y_altitude_value">Altitud %1$s %2$s</string>
     <string name="home_arc_weather_decor">Indicador decorativo de tendencia</string>
+    <string name="home_alt_stairs_decor">Indicador de cambio de altitud</string>
 
     <string name="calib_msl_title">Calibración MSL</string>
     <string name="calib_msl_tab_manual">Manual</string>

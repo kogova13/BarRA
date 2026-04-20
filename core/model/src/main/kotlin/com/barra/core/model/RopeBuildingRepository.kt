@@ -14,6 +14,11 @@ interface RopeBuildingRepository {
     suspend fun loadFromLibrary(name: String): Boolean
 
     /**
+     * Все карточки из JSON-библиотеки DataStore (для импорта в Room, R1).
+     */
+    suspend fun loadAllLibraryProfiles(): List<RopeBuildingProfile>
+
+    /**
      * One-shot migration from legacy `SharedPreferences` (`barra_rope_buildings` / `buildings_json`)
      * into DataStore. Safe to call multiple times.
      */

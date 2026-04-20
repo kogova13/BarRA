@@ -107,8 +107,13 @@ private data class OpenMeteoCurrentDto(
 private data class OpenMeteoElevationDto(val elevation: List<Double>? = null)
 
 private fun parseMetarSlpHpa(obj: JsonObject): Double? {
-    obj["altim"]?.jsonPrimitive?.doubleOrNull?.let { inHg ->
-        return inHg * 33.8638866667
+    obj["altim"]?.jsonPrimitive?.doubleOrNull?.let { altim ->
+        // AviationWeather `altim` may be either inHg (~28..32) or already hPa (~950..1050).
+        return when {
+            altim in 800.0..1200.0 -> altim
+            altim in 20.0..40.0 -> altim * 33.8638866667
+            else -> null
+        }
     }
     val raw = obj["rawOb"]?.jsonPrimitive?.content ?: return null
     Regex("""\bQ(\d{4})\b""").find(raw)?.groupValues?.get(1)?.toDoubleOrNull()?.let { return it }

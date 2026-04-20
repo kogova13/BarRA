@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="log_title">Журнал</string>
-    <string name="log_subtitle">Последние выборки из конвейера (сначала новые).</string>
+    <string name="log_subtitle">Централизованные диагностические события из всех модулей (сначала новые).</string>
     <string name="log_db_size">Размер БД: %1$s</string>
     <string name="log_delete_old">Удалить записи старше 24 ч</string>
     <string name="log_share_csv">Поделиться последними %1$d строками (CSV)</string>
     <string name="log_share_subject">Экспорт журнала BarRa</string>
     <string name="log_share_chooser">Экспорт CSV</string>
-    <string name="log_empty">Пока нет строк — оставьте приложение на главной для сбора.</string>
-    <string name="log_row_pressure" formatted="false">P %1$.2f гПа (сырое %2$.2f)</string>
-    <string name="log_row_alt" formatted="false">Выс %1$.1f м · Vz %2$.2f м/с</string>
-    <string name="log_shock">Флаг шока</string>
+    <string name="log_empty">Пока нет диагностических событий.</string>
+    <string name="log_row_priority_tag" formatted="false">P%1$d · %2$s</string>
 </resources>

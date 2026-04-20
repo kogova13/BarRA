@@ -77,7 +77,7 @@ BarRa/
 | `AndroidMotionDataSource` | Ускорение (шок / качество выборки) |
 | `DataStoreSettingsRepository` | `AppSettings` |
 | `DataStoreCalibrationStore` | `CalibrationState` + метаданные MSL/AGL |
-| `DefaultPressureFilter` | Медиана + IIR + флаг шока |
+| `DefaultPressureFilter` | Медиана + Butterworth(Alt) + ARMA(1,1) Δp + baro IIR + флаг шока |
 | `createBarometricRemoteDataSource()` | Реализация `BarometricRemoteDataSource` (Ktor), **`AutoCloseable`** |
 | `DefaultBarometerRepository` | Объединение потоков, высота, тренд, запись в буфер, калибровка, сеть |
 | `RawDataWriteBuffer` | Асинхронная запись `RawDataEntity` в DAO |
@@ -95,11 +95,8 @@ BarRa/
 
 1. **`BarometerDataSource`** отдаёт **`Flow<PressureReading>`** (timestamp, hPa).
 2. **`MotionDataSource`** — **`Flow<MotionSample>`** (ускорение и т.д.).
-3. **`DefaultPressureFilter`** (`RunningFilterPipeline` внутри) комбинирует потоки с настройками:
-   - размер окна **медианы**;
-   - **IIR** (α);
-   - порог **шока** (м/с²).
-4. На выходе — **`FilteredPressureSample`**: отфильтрованное давление и **`shockContaminated`**.
+3. **`DefaultPressureFilter`** (`RunningFilterPipeline` внутри): тики **по барометру**, последний снимок **IMU**; настройки — медиана, legacy **α** (UI), пороги шока/джерка.
+4. На выходе — **`FilteredPressureSample`**: давление после медианы и **Butterworth** по ветке Alt, инновация **ARMA(1,1)** по **Δp** (`pressureDiffInnovationHpa`), **`shockContaminated`**, **`linearAccelZMps2`**.
 
 ### 4.2 Калибровка и высота
 
@@ -112,7 +109,7 @@ BarRa/
 
 ### 4.3 Rope-режим отображения высоты
 
-Если в настройках включён **`ropeTrackingEnabled`**, для **`observeAltitudeForRopeDisplay()`** к высоте применяется дополнительное **EMA-сглаживание** (отдельный поток от «живой» высоты для главного экрана).
+Если включён **`ropeTrackingEnabled`**, для **`observeAltitudeForRopeDisplay()`** к высоте применяется **EMA** с **`ropeAltitudeDisplaySmoothingAlpha`** (отдельный shared-поток; главный экран и **`raw_data`** остаются на **`observeLiveAltitude()`**).
 
 ### 4.4 Запись в Room
 

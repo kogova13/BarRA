@@ -18,12 +18,27 @@
     <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
     <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f м / %3$dh</string>
     <string name="home_chart_collecting">Собираем данные…</string>
+    <string name="home_chart_loading">Загрузка графика…</string>
+    <string name="home_chart_empty">Нет данных графика для выбранного интервала.</string>
+    <string name="home_chart_error">Не удалось загрузить график.</string>
     <string name="home_shock_warning">Возможна тряска — выборка ненадёжна</string>
     <string name="home_content_desc_inc_interval">Увеличить интервал</string>
     <string name="home_content_desc_dec_interval">Уменьшить интервал</string>
     <string name="home_content_desc_refresh_chart">Обновить график</string>
     <string name="home_content_desc_pressure_arc">Индикатор давления</string>
+    <string name="home_a11y_pressure_value">Давление %1$s %2$s</string>
+    <string name="home_a11y_altitude_value">Высота %1$s %2$s</string>
     <string name="home_arc_weather_decor">Декоративный знак по тренду давления</string>
+    <string name="home_alt_stairs_decor">Индикатор изменения высоты</string>
+    <string name="home_dev_quality_title">Dev-качество: %1$s</string>
+    <string name="home_dev_show">Показать</string>
+    <string name="home_dev_hide">Скрыть</string>
+    <string name="home_dev_quality_line1" formatted="false">jerk: %1$.2f м/с³ (порог %2$.2f)</string>
+    <string name="home_dev_quality_line2">возраст: давление %1$dс, высота %2$dс</string>
+    <string name="home_dev_quality_line3">shock: %1$s, удержание jerk: %2$d мс</string>
+    <string name="home_dev_quality_line4" formatted="false">raw давление: %1$.3f гПа | режим(%3$s): %2$.3f %4$s</string>
+    <string name="home_dev_quality_line5" formatted="false">raw высота: %1$.3f м | высота режима(%3$s): %2$.3f м</string>
+    <string name="home_dev_quality_line6" formatted="false">дельта режим-raw: давление %1$.3f гПа | высота %2$.3f м</string>
 
     <string name="calib_msl_title">Калибровка MSL</string>
     <string name="calib_msl_tab_manual">Вручную</string>
@@ -42,6 +57,8 @@
     <string name="calib_use_location">Взять координаты</string>
     <string name="calib_fetch_open_meteo">Загрузить Open‑Meteo</string>
     <string name="calib_fetch_metar">Загрузить METAR</string>
+    <string name="calib_metar_nearest_title">Ближайшие аэропорты</string>
+    <string name="calib_metar_recent_title">Последние ICAO</string>
     <string name="calib_icao_hint">ICAO (3–4)</string>
     <string name="calib_bad_coords">Некорректные координаты</string>
     <string name="calib_bad_icao">Введите ICAO длиной 3–4 символа</string>

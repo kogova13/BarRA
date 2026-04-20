@@ -5,6 +5,7 @@
     <string name="settings_theme_light">Light</string>
     <string name="settings_theme_dark">Dark</string>
     <string name="settings_theme_system">System</string>
+    <string name="settings_theme_engineering">Blueprint</string>
     <string name="settings_dynamic_colors">Dynamic colors</string>
     <string name="settings_dynamic_colors_sub">Use wallpaper colors (Android 12+)</string>
     <string name="settings_dynamic_colors_unsupported">Requires Android 12 or newer</string>
@@ -25,14 +26,40 @@
     <string name="unit_inhg">inHg</string>
     <string name="unit_m">m</string>
     <string name="unit_ft">ft</string>
+    <string name="settings_power">Power modes</string>
+    <string name="settings_power_mode">Current global power mode</string>
+    <string name="settings_power_timers_title">Power mode timers</string>
+    <string name="settings_power_timers_sub">Reminders, confirmation timeout, and background tracking</string>
+    <string name="settings_power_alt_reminder">ALT_MEDIUM reminder interval</string>
+    <string name="settings_power_rope_reminder">ROPE_ACTIVE reminder interval</string>
+    <string name="settings_power_confirm_timeout">Reminder confirmation timeout</string>
+    <string name="settings_power_rope_short_session">Short-press P3 rope duration</string>
+    <string name="settings_power_rope_quick_durations">Quick durations for long-press P3</string>
+    <string name="settings_target_sound_mode">Target indication mode</string>
+    <string name="settings_target_voice_units">Voice guidance</string>
+    <string name="settings_target_voice_floor_step">Floor announcement step</string>
+    <string name="settings_target_thresholds">Target thresholds</string>
+    <string name="settings_target_arrival_threshold">Arrival threshold</string>
+    <string name="settings_target_voice_units_distance">Distance</string>
+    <string name="settings_target_voice_units_floors">Floors</string>
+    <string name="settings_target_voice_floor_step_each">Every floor</string>
+    <string name="settings_target_voice_floor_step_second">Every 2nd</string>
+    <string name="settings_target_voice_floor_step_third">Every 3rd</string>
+    <string name="target_sound_voice">Voice</string>
+    <string name="target_sound_beep">Beep</string>
+    <string name="target_sound_off">Off</string>
+    <string name="power_mode_eco">ECO</string>
+    <string name="power_mode_alt_medium">ALT medium</string>
+    <string name="power_mode_rope_active">Rope active</string>
     <string name="settings_sensors">Sensors</string>
-    <string name="settings_polling">Polling</string>
-    <string name="polling_low">Low</string>
-    <string name="polling_high">High</string>
+    <string name="settings_bg_tracking_eco">24/7 weather tracking (eco)</string>
+    <string name="settings_bg_tracking_eco_sub">Keeps lightweight background baro/alt updates with low battery impact.</string>
     <string name="settings_trends_chart">Trends &amp; chart</string>
     <string name="settings_trends_chart_sub">Home chart &amp; trend interval (hours)</string>
     <string name="settings_filters_row_title">Sensor filters</string>
-    <string name="settings_filters_row_sub">Median, IIR, shock, baro smoothing</string>
+    <string name="settings_filters_row_sub">RA filters: median, IIR, shock, baro smoothing</string>
+    <string name="settings_show">Show</string>
+    <string name="settings_hide">Hide</string>
     <string name="settings_advanced_row_title">Advanced (testing)</string>
     <string name="settings_advanced_row_sub">Extra altitude display smoothing</string>
     <string name="filters_title">Sensor filters</string>
@@ -47,9 +74,57 @@
     <string name="filters_baro_freeze_moving">Freeze Baro input while moving</string>
     <string name="filters_baro_freeze_moving_sub">Hold last value until the device is steady (reduces squeeze while walking).</string>
     <string name="filters_baro_moving_slope_factor">Moving slope factor = %1$.2f (× max |dP/dt| when not stationary)</string>
+    <string name="filters_ra_rope_freeze_ms">RA rope-shock freeze duration (ms after tap-like spike)</string>
+    <string name="filters_ra_spike_vs">RA spike |vs| threshold (m/s) for anti-shock freeze gate</string>
+    <string name="filters_ra_zupt_linz_var">ZUPT calm: max Var(linZ) (m²/s⁴); lower = stricter, less false ZUPT</string>
+    <string name="filters_ra_zupt_hold_ms">ZUPT hold (ms of calm before v=0 nudge)</string>
+    <string name="filters_ra_zupt_meas_rv">ZUPT pseudo-meas variance (m²/s²); lower = gentler</string>
+    <string name="filters_ra_jerk_r_alpha">Jerk→R scale (× Var(jerk)); lower = less baro suppression from IMU noise</string>
+    <string name="filters_ra_shock_r_max">RA Kalman R: max jerk/shock multiplier (caps 1+α·Var(jerk)); lower = trust baro more under vibration</string>
+    <string name="filters_ra_shock_r_moderate">RA Kalman R: moderate-|innovation| shock factor (during IMU shock, mid innovation band)</string>
+    <string name="filters_ra_burst_r_max">RA Kalman R: pressure-burst multiplier (strong baro distrust)</string>
+    <string name="filters_ra_burst_r_taper">RA Kalman R: burst taper when |innovation| is large (real lift); capped vs burst max</string>
+    <string name="filters_ra_pressure_spike_jump">Pressure spike: min median jump (m) to extend tap-ignore</string>
+    <string name="filters_ra_pressure_spike_ignore_ms">Pressure spike tap-ignore extra duration (ms)</string>
+    <string name="filters_ra_strict_realtime">RA strict realtime (no freeze gate)</string>
+    <string name="filters_ra_strict_realtime_sub">Disables anti-shock freeze completely. Keeps Kalman and stationary clamp only for A/B testing.</string>
+    <string name="filters_ra_shock_streak_cap">RA shock streak cap (consecutive IMU shock ticks)</string>
+    <string name="filters_ra_shock_stale_reset">RA shock streak stale reset (0 = off)</string>
+    <string name="filters_ra_shock_stale_off">Off</string>
+    <string name="filters_ra_gradient_clamp_vs">RA gradient clamp max |vs| = %1$.2f m/s (tap protection; raise to follow fast lifts)</string>
+    <string name="filters_presets_title">Presets</string>
+    <string name="filters_preset_balanced">Balanced</string>
+    <string name="filters_preset_smooth">Smooth</string>
+    <string name="filters_preset_responsive">Responsive</string>
+    <string name="filters_preset_eco">Eco-friendly</string>
+    <string name="filters_profiles_title">Mode presets (ECO / ALT / RA)</string>
+    <string name="filters_profile_hint_eco">ECO: weather trend logging with minimal battery usage</string>
+    <string name="filters_profile_hint_alt">ALT: walking/elevator movement with balanced responsiveness</string>
+    <string name="filters_profile_hint_ra">RA: rope/elevator tracking with anti-tap protection</string>
+    <string name="filters_ra_test_presets_title">RA test presets (A/B tuning)</string>
+    <string name="filters_ra_test_presets_hint">Industrial descenders are often rated to ~2.0 m/s max descent speed — keep gradient clamp and related limits at or above that band or the UI will look “physically broken”. Start with Strict diagnostic, then balanced/rope presets.</string>
+    <string name="filters_ra_test_balanced">1 · Balanced</string>
+    <string name="filters_ra_test_rope_yoyo">2 · Rope / yo-yo</string>
+    <string name="filters_ra_test_lift">3 · Lift / fast</string>
+    <string name="filters_ra_test_aggressive">4 · Noise suppress</string>
+    <string name="filters_ra_test_screen_taps">5 · Screen taps</string>
+    <string name="filters_ra_test_strict">6 · Strict RT diag</string>
+    <string name="filters_ra_post_kalman_shock_step">Post-Kalman shock step cap (base, m/tick) = %1$.3f — scaled by innovation tier when IMU/burst active</string>
+    <string name="filters_save_profile">Save current advanced profile</string>
+    <string name="filters_restore_profile">Apply saved advanced profile</string>
+    <string name="filters_reset_defaults">Reset advanced filters to base</string>
     <string name="content_desc_back">Back</string>
     <string name="advanced_title">Advanced</string>
-    <string name="advanced_subtitle">EMA on displayed altitude (meters) for UI only. α = 1 → no extra smoothing; lower → smoother.</string>
+    <string name="advanced_subtitle">EMA on displayed altitude (meters) for UI only. α = 1 → no extra smoothing; lower → smoother. The third slider applies when Rope tracking mode is enabled.</string>
     <string name="advanced_baro_ema">Baro mode — altitude subtitle α = %1$.2f</string>
     <string name="advanced_alt_ema">Alt mode — altitude hero α = %1$.2f</string>
+    <string name="advanced_rope_vs_thr">RA stationary |vs| threshold = %1$.2f m/s</string>
+    <string name="advanced_rope_clamp_m">RA stationary clamp = ±%1$.2f m</string>
+    <string name="advanced_rope_floor_debounce_ms">RA floor debounce = %1$d ms</string>
+    <string name="advanced_rope_alarm_debounce_ms">RA alarm anti-flap debounce = %1$d ms</string>
+    <string name="advanced_rope_post_calibrate_lock_ms">RA post-calibrate floor lock = %1$d ms</string>
+    <string name="advanced_rope_shock_freeze_ms">RA anti-shock freeze = %1$d ms</string>
+    <string name="advanced_rope_spike_vs_threshold_mps">RA spike threshold |vs| = %1$.2f m/s</string>
+    <string name="advanced_rope_reset_defaults">Reset RA tuning to defaults</string>
+    <string name="advanced_reset_all_defaults">Reset all advanced defaults</string>
 </resources>

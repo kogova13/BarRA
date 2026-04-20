@@ -5,6 +5,7 @@
     <string name="settings_theme_light">Clair</string>
     <string name="settings_theme_dark">Sombre</string>
     <string name="settings_theme_system">Système</string>
+    <string name="settings_theme_engineering">Calque technique</string>
     <string name="settings_dynamic_colors">Couleurs dynamiques</string>
     <string name="settings_dynamic_colors_sub">Couleurs du fond d’écran (Android 12+)</string>
     <string name="settings_dynamic_colors_unsupported">Android 12 ou plus requis</string>
@@ -26,9 +27,6 @@
     <string name="unit_m">m</string>
     <string name="unit_ft">ft</string>
     <string name="settings_sensors">Capteurs</string>
-    <string name="settings_polling">Échantillonnage</string>
-    <string name="polling_low">Faible</string>
-    <string name="polling_high">Élevé</string>
     <string name="settings_trends_chart">Tendances &amp; graphique</string>
     <string name="settings_trends_chart_sub">Intervalle du graphique et de la tendance (heures)</string>
     <string name="settings_filters_row_title">Filtres capteurs</string>
@@ -47,9 +45,45 @@
     <string name="filters_baro_freeze_moving">Geler l’entrée Baro en mouvement</string>
     <string name="filters_baro_freeze_moving_sub">Conserver la dernière valeur jusqu’à immobilité.</string>
     <string name="filters_baro_moving_slope_factor">Facteur pente en mouvement = %1$.2f (× max |dP/dt|)</string>
+    <string name="filters_ra_rope_freeze_ms">RA rope-shock freeze duration (ms after tap-like spike)</string>
+    <string name="filters_ra_spike_vs">RA spike |vs| threshold (m/s) for anti-shock freeze gate</string>
+    <string name="filters_ra_zupt_linz_var">ZUPT calm: max Var(linZ) (m²/s⁴); lower = stricter, less false ZUPT</string>
+    <string name="filters_ra_zupt_hold_ms">ZUPT hold (ms of calm before v=0 nudge)</string>
+    <string name="filters_ra_zupt_meas_rv">ZUPT pseudo-meas variance (m²/s²); lower = gentler</string>
+    <string name="filters_ra_jerk_r_alpha">Jerk→R scale (× Var(jerk)); lower = less baro suppression from IMU noise</string>
+    <string name="filters_ra_shock_r_max">RA Kalman R: max jerk/shock multiplier (caps 1+α·Var(jerk)); lower = trust baro more under vibration</string>
+    <string name="filters_ra_shock_r_moderate">RA Kalman R: moderate-|innovation| shock factor (during IMU shock, mid innovation band)</string>
+    <string name="filters_ra_burst_r_max">RA Kalman R: pressure-burst multiplier (strong baro distrust)</string>
+    <string name="filters_ra_burst_r_taper">RA Kalman R: burst taper when |innovation| is large (real lift); capped vs burst max</string>
+    <string name="filters_ra_pressure_spike_jump">Pressure spike: min median jump (m) to extend tap-ignore</string>
+    <string name="filters_ra_pressure_spike_ignore_ms">Pressure spike tap-ignore extra duration (ms)</string>
+    <string name="filters_ra_test_presets_title">RA test presets (A/B tuning)</string>
+    <string name="filters_ra_test_presets_hint">Industrial descenders are often rated to ~2.0 m/s max descent speed — keep gradient clamp and related limits at or above that band or the UI will look “physically broken”. Start with Strict diagnostic, then balanced/rope presets.</string>
+    <string name="filters_ra_test_balanced">1 · Balanced</string>
+    <string name="filters_ra_test_rope_yoyo">2 · Rope / yo-yo</string>
+    <string name="filters_ra_test_lift">3 · Lift / fast</string>
+    <string name="filters_ra_test_aggressive">4 · Noise suppress</string>
+    <string name="filters_ra_test_screen_taps">5 · Screen taps</string>
+    <string name="filters_ra_test_strict">6 · Strict RT diag</string>
+    <string name="filters_ra_post_kalman_shock_step">Post-Kalman shock step cap (base, m/tick) = %1$.3f — scaled by innovation tier when IMU/burst active</string>
+    <string name="filters_presets_title">Préréglages</string>
+    <string name="filters_preset_balanced">Équilibré</string>
+    <string name="filters_preset_smooth">Lissé</string>
+    <string name="filters_preset_responsive">Réactif</string>
+    <string name="filters_preset_eco">Éco</string>
+    <string name="filters_reset_defaults">Réinitialiser les filtres par défaut</string>
     <string name="content_desc_back">Retour</string>
     <string name="advanced_title">Avancé</string>
-    <string name="advanced_subtitle">EMA sur l’altitude affichée (m), UI seulement. α = 1 → pas de lissage ; plus bas → plus lisse.</string>
+    <string name="advanced_subtitle">EMA sur l’altitude affichée (m), UI seulement. α = 1 → pas de lissage ; plus bas → plus lisse. Le troisième curseur s’applique à l’écran Rope lorsque le suivi est activé.</string>
     <string name="advanced_baro_ema">Mode baro — sous-titre altitude α = %1$.2f</string>
     <string name="advanced_alt_ema">Mode alt — grande altitude α = %1$.2f</string>
+    <string name="advanced_rope_vs_thr">Rope seuil stationnaire |vs| = %1$.2f m/s</string>
+    <string name="advanced_rope_clamp_m">Rope clamp stationnaire = ±%1$.2f m</string>
+    <string name="advanced_rope_floor_debounce_ms">Rope anti-rebond étage = %1$d ms</string>
+    <string name="advanced_rope_alarm_debounce_ms">Rope anti-flap alarme = %1$d ms</string>
+    <string name="advanced_rope_post_calibrate_lock_ms">Rope verrouillage d’étage après calibration = %1$d ms</string>
+    <string name="advanced_rope_shock_freeze_ms">Rope gel anti-choc = %1$d ms</string>
+    <string name="advanced_rope_spike_vs_threshold_mps">Rope seuil de pic |vs| = %1$.2f m/s</string>
+    <string name="advanced_rope_reset_defaults">Réinitialiser Rope par défaut</string>
+    <string name="advanced_reset_all_defaults">Réinitialiser tous les paramètres avancés</string>
 </resources>

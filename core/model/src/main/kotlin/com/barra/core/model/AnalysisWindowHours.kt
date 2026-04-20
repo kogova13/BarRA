@@ -2,10 +2,13 @@ package com.barra.core.model
 
 /**
  * Shared horizontal span (hours) for home trend chip and pressure/altitude chart.
- * Matches wireframe allowed steps: 1, 3, 6, 12, 24, 48, 72.
+ * Supports short windows and long field windows up to 72 days (1728h).
  */
 object AnalysisWindowHours {
-    val allowed: List<Int> = listOf(1, 3, 6, 12, 24, 48, 72)
+    val allowed: List<Int> = listOf(
+        1, 3, 6, 12, 24, 48, 72,
+        96, 168, 336, 720, 1440, 1728,
+    )
 
     fun coerce(hours: Int): Int =
         allowed.minByOrNull { kotlin.math.abs(it - hours) } ?: 6

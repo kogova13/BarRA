@@ -3,6 +3,7 @@ package com.barra.core.math
 import kotlin.test.Test
 import kotlin.test.assertEquals
 import kotlin.test.assertFailsWith
+import kotlin.test.assertTrue
 
 class BarometricFormulaTest {
 
@@ -22,5 +23,15 @@ class BarometricFormulaTest {
         assertFailsWith<IllegalArgumentException> {
             relativeAltitudeMetersBarometric(0.0, 1000.0)
         }
+    }
+
+    @Test
+    fun derivative_matchesFiniteDifference() {
+        val p0 = 1013.25
+        val p = 1000.0
+        val dh = 1e-3
+        val analytical = relativeAltitudeMetersBarometricDerivativeWrtCurrentPressureHpa(p0, p)
+        val num = (relativeAltitudeMetersBarometric(p0, p + dh) - relativeAltitudeMetersBarometric(p0, p)) / dh
+        assertTrue(kotlin.math.abs(analytical - num) < 0.02)
     }
 }

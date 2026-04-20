@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
@@ -46,6 +47,10 @@ import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlin.math.atan2
+import kotlin.math.cos
+import kotlin.math.sin
+import kotlin.math.sqrt
 
 private fun Context.tryLastKnownLatLon(): Pair<Double, Double>? {
     val lm = getSystemService(Context.LOCATION_SERVICE) as? LocationManager ?: return null
@@ -80,6 +85,83 @@ private fun mslSourceLabelStatic(kind: MslSourceKind): String = when (kind) {
     MslSourceKind.METAR -> "METAR"
 }
 
+private data class MetarAirport(
+    val icao: String,
+    val name: String,
+    val lat: Double,
+    val lon: Double,
+)
+
+private const val METAR_RECENTS_PREFS = "metar_recent_icao"
+private const val METAR_RECENTS_KEY = "recent_icao_csv"
+private const val METAR_RECENTS_MAX = 3
+
+private val knownMetarAirports = listOf(
+    MetarAirport("UUEE", "Sheremetyevo", 55.9726, 37.4146),
+    MetarAirport("UUDD", "Domodedovo", 55.4088, 37.9063),
+    MetarAirport("UUWW", "Vnukovo", 55.5915, 37.2615),
+    MetarAirport("ULLI", "Pulkovo", 59.8003, 30.2625),
+    MetarAirport("USSS", "Koltsovo", 56.7431, 60.8027),
+    MetarAirport("UNNT", "Tolmachevo", 55.0126, 82.6507),
+    MetarAirport("URSS", "Sochi", 43.4499, 39.9566),
+    MetarAirport("USTR", "Roshchino", 57.1684, 65.3161),
+    MetarAirport("UMMS", "Minsk", 53.8825, 28.0307),
+    MetarAirport("EPWA", "Warsaw Chopin", 52.1657, 20.9671),
+    MetarAirport("EDDB", "Berlin Brandenburg", 52.3667, 13.5033),
+    MetarAirport("EFHK", "Helsinki", 60.3172, 24.9633),
+    MetarAirport("ESSA", "Stockholm Arlanda", 59.6519, 17.9186),
+    MetarAirport("EKCH", "Copenhagen", 55.6181, 12.6560),
+    MetarAirport("EGLL", "London Heathrow", 51.4700, -0.4543),
+    MetarAirport("LFPG", "Paris Charles de Gaulle", 49.0097, 2.5479),
+    MetarAirport("EHAM", "Amsterdam Schiphol", 52.3105, 4.7683),
+    MetarAirport("LEMD", "Madrid Barajas", 40.4983, -3.5676),
+    MetarAirport("LIRF", "Rome Fiumicino", 41.8003, 12.2389),
+    MetarAirport("KJFK", "New York JFK", 40.6413, -73.7781),
+    MetarAirport("KLAX", "Los Angeles", 33.9416, -118.4085),
+    MetarAirport("KORD", "Chicago O'Hare", 41.9742, -87.9073),
+    MetarAirport("CYYZ", "Toronto Pearson", 43.6777, -79.6248),
+    MetarAirport("RJTT", "Tokyo Haneda", 35.5494, 139.7798),
+    MetarAirport("RJAA", "Tokyo Narita", 35.7719, 140.3929),
+    MetarAirport("VHHH", "Hong Kong", 22.3080, 113.9185),
+    MetarAirport("ZBAA", "Beijing Capital", 40.0799, 116.6031),
+    MetarAirport("OMDB", "Dubai", 25.2532, 55.3657),
+)
+
+private fun Context.readRecentMetarIcaos(): List<String> {
+    val raw = getSharedPreferences(METAR_RECENTS_PREFS, Context.MODE_PRIVATE)
+        .getString(METAR_RECENTS_KEY, "")
+        .orEmpty()
+    if (raw.isBlank()) return emptyList()
+    return raw.split(',')
+        .map { it.trim().uppercase(Locale.US) }
+        .filter { it.length in 3..4 }
+        .distinct()
+        .take(METAR_RECENTS_MAX)
+}
+
+private fun Context.pushRecentMetarIcao(icao: String): List<String> {
+    val normalized = icao.trim().uppercase(Locale.US)
+    if (normalized.length !in 3..4) return readRecentMetarIcaos()
+    val updated = listOf(normalized) + readRecentMetarIcaos().filterNot { it == normalized }
+    val top = updated.take(METAR_RECENTS_MAX)
+    getSharedPreferences(METAR_RECENTS_PREFS, Context.MODE_PRIVATE)
+        .edit()
+        .putString(METAR_RECENTS_KEY, top.joinToString(","))
+        .apply()
+    return top
+}
+
+private fun haversineKm(lat1: Double, lon1: Double, lat2: Double, lon2: Double): Double {
+    val r = 6371.0
+    val dLat = Math.toRadians(lat2 - lat1)
+    val dLon = Math.toRadians(lon2 - lon1)
+    val a = sin(dLat / 2) * sin(dLat / 2) +
+        cos(Math.toRadians(lat1)) * cos(Math.toRadians(lat2)) *
+        sin(dLon / 2) * sin(dLon / 2)
+    val c = 2 * atan2(sqrt(a), sqrt(1 - a))
+    return r * c
+}
+
 @Composable
 private fun aglMethodLabel(kind: AglMethodKind): String = when (kind) {
     AglMethodKind.MANUAL_HERE -> stringResource(R.string.calib_agl_method_here)
@@ -105,6 +187,7 @@ fun MslCalibrationDialog(
     var loadError by remember { mutableStateOf<String?>(null) }
 
     val context = LocalContext.current
+    var recentMetarIcaos by remember { mutableStateOf(context.readRecentMetarIcaos()) }
     val seaInit = calibration as? CalibrationState.SeaLevel
     LaunchedEffect(seaInit?.referencePressureHpa) {
         if (manualText.isEmpty() && seaInit != null) {
@@ -126,6 +209,17 @@ fun MslCalibrationDialog(
     val sea = calibration as? CalibrationState.SeaLevel
     val currentRef = sea?.referencePressureHpa
     val stationHpa = barometerRepository.peekLastFilteredPressureHpa()
+    val nearestMetarAirports = remember(latText, lonText) {
+        val lat = latText.replace(',', '.').toDoubleOrNull()
+        val lon = lonText.replace(',', '.').toDoubleOrNull()
+        if (lat == null || lon == null) {
+            emptyList()
+        } else {
+            knownMetarAirports
+                .sortedBy { haversineKm(lat, lon, it.lat, it.lon) }
+                .take(3)
+        }
+    }
 
     val manualParsed = manualText.replace(',', '.').trim().toDoubleOrNull()
     val proposed: Double? = when (tab) {
@@ -311,6 +405,50 @@ fun MslCalibrationDialog(
                         }
                     }
                     2 -> {
+                        OutlinedButton(
+                            onClick = {
+                                if (!hasCoarse) {
+                                    permissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+                                    return@OutlinedButton
+                                }
+                                context.tryLastKnownLatLon()?.let { (la, lo) ->
+                                    latText = "%.5f".format(Locale.US, la)
+                                    lonText = "%.5f".format(Locale.US, lo)
+                                }
+                            },
+                        ) {
+                            Text(stringResource(R.string.calib_use_location))
+                        }
+                        if (nearestMetarAirports.isNotEmpty()) {
+                            Text(
+                                stringResource(R.string.calib_metar_nearest_title),
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                            nearestMetarAirports.forEach { airport ->
+                                OutlinedButton(
+                                    onClick = { icaoText = airport.icao },
+                                    modifier = Modifier.fillMaxWidth(),
+                                ) {
+                                    Text("${airport.icao} • ${airport.name}")
+                                }
+                            }
+                        }
+                        if (recentMetarIcaos.isNotEmpty()) {
+                            Text(
+                                stringResource(R.string.calib_metar_recent_title),
+                                style = MaterialTheme.typography.labelMedium,
+                            )
+                            Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                                recentMetarIcaos.forEach { recent ->
+                                    OutlinedButton(
+                                        onClick = { icaoText = recent },
+                                        modifier = Modifier.width(96.dp),
+                                    ) {
+                                        Text(recent)
+                                    }
+                                }
+                            }
+                        }
                         OutlinedTextField(
                             value = icaoText,
                             onValueChange = { icaoText = it.uppercase(Locale.US) },
@@ -334,6 +472,7 @@ fun MslCalibrationDialog(
                                         suggested = p
                                         suggestedKind = MslSourceKind.METAR
                                         suggestedDetail = id
+                                        recentMetarIcaos = context.pushRecentMetarIcao(id)
                                     }.onFailure { e ->
                                         loadError = e.message ?: "METAR"
                                     }

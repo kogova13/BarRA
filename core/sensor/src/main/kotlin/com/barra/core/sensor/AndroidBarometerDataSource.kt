@@ -42,6 +42,7 @@ class AndroidBarometerDataSource(
                         awaitClose { }
                         return@callbackFlow
                     }
+                    val sampling = mode.toSensorSamplingConfig()
                     val listener = object : SensorEventListener {
                         override fun onSensorChanged(event: SensorEvent) {
                             if (event.sensor.type != Sensor.TYPE_PRESSURE) return
@@ -54,7 +55,12 @@ class AndroidBarometerDataSource(
 
                         override fun onAccuracyChanged(sensor: Sensor?, accuracy: Int) = Unit
                     }
-                    sensorManager.registerListener(listener, sensor, mode.toSensorDelayUs())
+                    sensorManager.registerListener(
+                        listener,
+                        sensor,
+                        sampling.samplingPeriodUs,
+                        sampling.maxReportLatencyUs,
+                    )
                     awaitClose {
                         sensorManager.unregisterListener(listener)
                     }

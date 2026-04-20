@@ -16,52 +16,35 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.barra.core.model.DefaultCsvExporter
-import com.barra.core.model.LogRecord
-import com.barra.core.model.LogRepository
+import com.barra.core.model.DiagnosticLogEntry
+import com.barra.core.model.DiagnosticLogRepository
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.launch
 import java.time.Instant
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import java.util.Locale
 
 private const val RecentLimit = 500
 
 @Composable
 fun LogScreen(
-    logRepository: LogRepository,
+    diagnosticLogRepository: DiagnosticLogRepository,
     modifier: Modifier = Modifier,
 ) {
-    val csvExporter = remember { DefaultCsvExporter() }
     val context = LocalContext.current
-    val records by logRepository.observeRecentRecords(RecentLimit)
+    val records by diagnosticLogRepository.observeRecent(RecentLimit)
         .collectAsStateWithLifecycle(initialValue = emptyList())
 
-    var dbSizeBytes by remember { mutableStateOf(0L) }
     val scope = rememberCoroutineScope()
-
-    fun refreshDbSize() {
-        scope.launch {
-            dbSizeBytes = logRepository.databaseSizeBytes()
-        }
-    }
-
-    LaunchedEffect(logRepository) {
-        refreshDbSize()
-    }
 
     val timeFmt = remember {
         DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss.SSS")
@@ -81,17 +64,11 @@ fun LogScreen(
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
 
-        Text(
-            stringResource(R.string.log_db_size, formatBytes(dbSizeBytes)),
-            style = MaterialTheme.typography.bodyLarge,
-        )
-
         Button(
             onClick = {
                 val dayAgo = System.currentTimeMillis() - 24L * 60L * 60L * 1000L
                 scope.launch {
-                    logRepository.deleteOlderThan(dayAgo)
-                    refreshDbSize()
+                    diagnosticLogRepository.deleteOlderThan(dayAgo)
                 }
             },
         ) {
@@ -101,9 +78,16 @@ fun LogScreen(
         Button(
             onClick = {
                 scope.launch {
-                    val rows = logRepository.getRecentRecordsChronological(RecentLimit)
+                    val rows = diagnosticLogRepository.getRecentChronological(RecentLimit)
                     if (rows.isEmpty()) return@launch
-                    val csv = csvExporter.toCsv(rows)
+                    val csv = buildString {
+                        appendLine("timestampMillis,priority,tag,message,throwable")
+                        rows.forEach { row ->
+                            val msg = row.message.replace("\"", "\"\"")
+                            val throwable = row.throwable?.replace("\"", "\"\"") ?: ""
+                            appendLine("${row.timestampMillis},${row.priority},${row.tag ?: ""},\"$msg\",\"$throwable\"")
+                        }
+                    }
                     val send = Intent(Intent.ACTION_SEND).apply {
                         type = "text/plain"
                         putExtra(
@@ -146,7 +130,7 @@ fun LogScreen(
 
 @Composable
 private fun LogRecordRow(
-    row: LogRecord,
+    row: DiagnosticLogEntry,
     timeFmt: DateTimeFormatter,
 ) {
     val time = remember(row.timestampMillis, timeFmt) {
@@ -160,23 +144,20 @@ private fun LogRecordRow(
             Text(time, style = MaterialTheme.typography.labelMedium)
             Text(
                 stringResource(
-                    R.string.log_row_pressure,
-                    row.filteredPressureHpa,
-                    row.pressureHpa,
+                    R.string.log_row_priority_tag,
+                    row.priority,
+                    row.tag ?: "-",
                 ),
                 style = MaterialTheme.typography.bodyMedium,
             )
             Text(
-                stringResource(
-                    R.string.log_row_alt,
-                    row.altitudeMeters,
-                    row.verticalSpeedMps,
-                ),
+                row.message,
                 style = MaterialTheme.typography.bodySmall,
             )
-            if (row.shockFlag) {
+            val throwableText = row.throwable
+            if (throwableText != null) {
                 Text(
-                    stringResource(R.string.log_shock),
+                    throwableText,
                     color = MaterialTheme.colorScheme.error,
                     style = MaterialTheme.typography.labelSmall,
                 )
@@ -185,44 +166,27 @@ private fun LogRecordRow(
     }
 }
 
-private fun formatBytes(bytes: Long): String {
-    if (bytes <= 0L) return "0 B"
-    val kb = 1024.0
-    return when {
-        bytes < kb -> "$bytes B"
-        bytes < kb * kb -> String.format(Locale.US, "%.1f KB", bytes / kb)
-        else -> String.format(Locale.US, "%.2f MB", bytes / (kb * kb))
-    }
-}
-
-private object PreviewLogRepository : LogRepository {
-    override fun observeRecentRecords(limit: Int) = flowOf(
+private object PreviewLogRepository : DiagnosticLogRepository {
+    override fun observeRecent(limit: Int) = flowOf(
         listOf(
-            LogRecord(
+            DiagnosticLogEntry(
                 id = 1L,
                 timestampMillis = System.currentTimeMillis(),
-                pressureHpa = 1013.2,
-                filteredPressureHpa = 1013.1,
-                altitudeMeters = 42.0,
-                verticalSpeedMps = 0.01,
-                shockFlag = false,
-                sessionId = null,
+                priority = 3,
+                tag = "SystemState",
+                message = "mode=ROPE_ACTIVE clamp=false strict=true",
             ),
         ),
     )
-    override suspend fun insertBatch(records: List<LogRecord>) {}
+    override suspend fun insert(entry: DiagnosticLogEntry) {}
     override suspend fun deleteOlderThan(cutoffMillis: Long) {}
-    override suspend fun databaseSizeBytes(): Long = 12_345L
-    override suspend fun getRecentRecordsChronological(limit: Int): List<LogRecord> = listOf(
-        LogRecord(
+    override suspend fun getRecentChronological(limit: Int): List<DiagnosticLogEntry> = listOf(
+        DiagnosticLogEntry(
             id = 1L,
             timestampMillis = System.currentTimeMillis(),
-            pressureHpa = 1013.2,
-            filteredPressureHpa = 1013.1,
-            altitudeMeters = 42.0,
-            verticalSpeedMps = 0.01,
-            shockFlag = false,
-            sessionId = null,
+            priority = 3,
+            tag = "SystemState",
+            message = "mode=ROPE_ACTIVE clamp=false strict=true",
         ),
     )
 }
@@ -231,6 +195,6 @@ private object PreviewLogRepository : LogRepository {
 @Composable
 private fun LogScreenPreview() {
     MaterialTheme(colorScheme = lightColorScheme()) {
-        LogScreen(logRepository = PreviewLogRepository)
+        LogScreen(diagnosticLogRepository = PreviewLogRepository)
     }
 }

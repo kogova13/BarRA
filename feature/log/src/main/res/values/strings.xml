@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="log_title">Log</string>
-    <string name="log_subtitle">Recent samples from the live pipeline (newest first).</string>
+    <string name="log_subtitle">Centralized diagnostic events from all modules (newest first).</string>
     <string name="log_db_size">Database size: %1$s</string>
     <string name="log_delete_old">Delete records older than 24 h</string>
     <string name="log_share_csv">Share last %1$d rows as CSV</string>
     <string name="log_share_subject">BarRa log export</string>
     <string name="log_share_chooser">Export CSV</string>
-    <string name="log_empty">No rows yet — leave the app on Home to collect samples.</string>
-    <string name="log_row_pressure" formatted="false">P %1$.2f hPa (raw %2$.2f)</string>
-    <string name="log_row_alt" formatted="false">Alt %1$.1f m · Vz %2$.2f m/s</string>
-    <string name="log_shock">Shock flag</string>
+    <string name="log_empty">No diagnostic events yet.</string>
+    <string name="log_row_priority_tag" formatted="false">P%1$d · %2$s</string>
 </resources>

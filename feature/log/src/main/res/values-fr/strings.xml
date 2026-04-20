@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="log_title">Journal</string>
-    <string name="log_subtitle">Échantillons récents du pipeline (plus récent en premier).</string>
+    <string name="log_subtitle">Événements de diagnostic centralisés de tous les modules (plus récent en premier).</string>
     <string name="log_db_size">Taille de la base : %1$s</string>
     <string name="log_delete_old">Supprimer les enregistrements de plus de 24 h</string>
     <string name="log_share_csv">Partager les %1$d dernières lignes (CSV)</string>
     <string name="log_share_subject">Export journal BarRa</string>
     <string name="log_share_chooser">Exporter CSV</string>
-    <string name="log_empty">Aucune ligne — laissez l’app sur l’accueil pour collecter.</string>
-    <string name="log_row_pressure" formatted="false">P %1$.2f hPa (brut %2$.2f)</string>
-    <string name="log_row_alt" formatted="false">Alt %1$.1f m · Vz %2$.2f m/s</string>
-    <string name="log_shock">Indicateur de choc</string>
+    <string name="log_empty">Aucun événement de diagnostic pour le moment.</string>
+    <string name="log_row_priority_tag" formatted="false">P%1$d · %2$s</string>
 </resources>

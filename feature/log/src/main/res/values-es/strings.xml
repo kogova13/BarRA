@@ -1,14 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="log_title">Registro</string>
-    <string name="log_subtitle">Muestras recientes del pipeline (primero las nuevas).</string>
+    <string name="log_subtitle">Eventos de diagnóstico centralizados de todos los módulos (primero los nuevos).</string>
     <string name="log_db_size">Tamaño de la base: %1$s</string>
     <string name="log_delete_old">Borrar registros de más de 24 h</string>
     <string name="log_share_csv">Compartir las últimas %1$d filas (CSV)</string>
     <string name="log_share_subject">Exportar registro BarRa</string>
     <string name="log_share_chooser">Exportar CSV</string>
-    <string name="log_empty">Sin filas — deja la app en Inicio para recopilar.</string>
-    <string name="log_row_pressure" formatted="false">P %1$.2f hPa (bruto %2$.2f)</string>
-    <string name="log_row_alt" formatted="false">Alt %1$.1f m · Vz %2$.2f m/s</string>
-    <string name="log_shock">Marca de choque</string>
+    <string name="log_empty">Aún no hay eventos de diagnóstico.</string>
+    <string name="log_row_priority_tag" formatted="false">P%1$d · %2$s</string>
 </resources>

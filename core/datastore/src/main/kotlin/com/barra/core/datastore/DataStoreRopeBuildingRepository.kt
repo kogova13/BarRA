@@ -83,6 +83,17 @@ class DataStoreRopeBuildingRepository(
         return true
     }
 
+    override suspend fun loadAllLibraryProfiles(): List<RopeBuildingProfile> {
+        val libJson = dataStore.data.first()[RopeBuildingPrefsKeys.LIBRARY] ?: "[]"
+        val arr = runCatching { JSONArray(libJson) }.getOrDefault(JSONArray())
+        return buildList {
+            for (i in 0 until arr.length()) {
+                val o = arr.optJSONObject(i) ?: continue
+                add(profileFromJson(o))
+            }
+        }
+    }
+
     override suspend fun migrateFromLegacySharedPreferencesIfNeeded() {
         val legacyPrefs = appContext.applicationContext.getSharedPreferences(
             LEGACY_PREFS_NAME,
@@ -129,6 +140,7 @@ private fun RopeBuildingProfile.toJsonString(): String = toJson().toString()
 
 private fun RopeBuildingProfile.toJson(): JSONObject = JSONObject().apply {
     put("name", name)
+    put("address", address ?: JSONObject.NULL)
     put("roofM", roofM ?: JSONObject.NULL)
     put("groundM", groundM ?: JSONObject.NULL)
     val fh = JSONObject()
@@ -142,6 +154,25 @@ private fun RopeBuildingProfile.toJson(): JSONObject = JSONObject().apply {
     put("anchorM", anchorM ?: JSONObject.NULL)
     put("alarmEnabled", alarmEnabled)
     put("alarmStartM", alarmStartM.toDouble())
+    catalogBuildingId?.let { put("catalogBuildingId", it) }
+    put("hasZeroFloor", hasZeroFloor)
+    put("basementFloorsCount", basementFloorsCount ?: JSONObject.NULL)
+    val tfn = JSONArray()
+    targetFloorNumbers.forEach { tfn.put(it) }
+    put("targetFloorNumbers", tfn)
+    put("activeTargetFloorNumber", activeTargetFloorNumber ?: JSONObject.NULL)
+    put("autoSelectNextTarget", autoSelectNextTarget)
+    val shortNames = JSONObject()
+    targetShortNames.forEach { (k, v) ->
+        if (v.isNotBlank()) shortNames.put(k, v.trim())
+    }
+    put("targetShortNames", shortNames)
+    put("targetType", targetType?.name ?: JSONObject.NULL)
+    put("targetPositionM", targetPositionM ?: JSONObject.NULL)
+    put("raCoordinateSystem", raCoordinateSystem.name)
+    put("raCalibrationType", raCalibrationType?.name ?: JSONObject.NULL)
+    put("raCalibSensorM", raCalibSensorM ?: JSONObject.NULL)
+    put("raCalibBuildM", raCalibBuildM ?: JSONObject.NULL)
 }
 
 private fun profileFromJson(o: JSONObject): RopeBuildingProfile {
@@ -155,8 +186,26 @@ private fun profileFromJson(o: JSONObject): RopeBuildingProfile {
         pa.optNullableDouble(1),
         pa.optNullableDouble(2),
     )
+    val targetFloorNumbers = buildList {
+        val arr = o.optJSONArray("targetFloorNumbers") ?: return@buildList
+        for (i in 0 until arr.length()) {
+            when (val x = arr.opt(i)) {
+                is Number -> add(x.toInt())
+                else -> Unit
+            }
+        }
+    }.filter { it in -5..200 }
+    val targetShortNames = buildMap {
+        val obj = o.optJSONObject("targetShortNames") ?: JSONObject()
+        obj.keys().forEach { key ->
+            val value = obj.optString(key, "").trim()
+            if (value.isNotEmpty()) put(key, value)
+        }
+    }
+    val hasZeroFloor = o.optBoolean("hasZeroFloor", fh.containsKey("0"))
     return RopeBuildingProfile(
         name = o.optString("name", "Building"),
+        address = o.optStringOrNull("address"),
         roofM = o.optNullableDouble("roofM"),
         groundM = o.optNullableDouble("groundM"),
         floorHeights = fh,
@@ -166,6 +215,22 @@ private fun profileFromJson(o: JSONObject): RopeBuildingProfile {
         anchorM = o.optNullableDouble("anchorM"),
         alarmEnabled = o.optBoolean("alarmEnabled", false),
         alarmStartM = o.optDouble("alarmStartM", 5.0).toFloat(),
+        catalogBuildingId = o.optStringOrNull("catalogBuildingId"),
+        hasZeroFloor = hasZeroFloor,
+        basementFloorsCount = o.optIntOrNull("basementFloorsCount")?.coerceAtLeast(0),
+        targetFloorNumbers = targetFloorNumbers,
+        activeTargetFloorNumber = o.optIntOrNull("activeTargetFloorNumber"),
+        autoSelectNextTarget = o.optBoolean("autoSelectNextTarget", true),
+        targetShortNames = targetShortNames,
+        targetType = o.optStringOrNull("targetType")?.let { runCatching { enumValueOf<com.barra.core.model.RaTargetType>(it) }.getOrNull() },
+        targetPositionM = o.optNullableDouble("targetPositionM"),
+        raCoordinateSystem = o.optStringOrNull("raCoordinateSystem")
+            ?.let { runCatching { enumValueOf<com.barra.core.model.RaCoordinateSystem>(it) }.getOrNull() }
+            ?: com.barra.core.model.RaCoordinateSystem.GLOBAL,
+        raCalibrationType = o.optStringOrNull("raCalibrationType")
+            ?.let { runCatching { enumValueOf<com.barra.core.model.RopeCalibrationTarget>(it) }.getOrNull() },
+        raCalibSensorM = o.optNullableDouble("raCalibSensorM"),
+        raCalibBuildM = o.optNullableDouble("raCalibBuildM"),
     )
 }
 
@@ -203,4 +268,13 @@ private fun JSONObject.optStringOrNull(key: String): String? {
     if (!has(key) || isNull(key)) return null
     val s = optString(key, "").trim()
     return s.ifEmpty { null }
+}
+
+private fun JSONObject.optIntOrNull(key: String): Int? {
+    if (!has(key) || isNull(key)) return null
+    return when (val x = opt(key)) {
+        is Number -> x.toInt()
+        is String -> x.toIntOrNull()
+        else -> null
+    }
 }

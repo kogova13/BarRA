@@ -17,13 +17,38 @@
     <string name="home_alt_unit_ft">ft</string>
     <string name="home_trend_hpa_hours" formatted="false">%1$s%2$.1f %3$s / %4$dh</string>
     <string name="home_trend_m_hours" formatted="false">%1$s%2$.1f m / %3$dh</string>
+    <string name="home_trend_hpa_window" formatted="false">%1$s%2$.1f %3$s / %4$s</string>
+    <string name="home_trend_m_window" formatted="false">%1$s%2$.1f m / %3$s</string>
     <string name="home_chart_collecting">Collecting data…</string>
+    <string name="home_chart_loading">Loading chart…</string>
+    <string name="home_chart_empty">No chart data for selected interval.</string>
+    <string name="home_chart_error">Unable to load chart.</string>
     <string name="home_shock_warning">Possible shock — sample unreliable</string>
     <string name="home_content_desc_inc_interval">Increase interval</string>
     <string name="home_content_desc_dec_interval">Decrease interval</string>
     <string name="home_content_desc_refresh_chart">Refresh chart</string>
     <string name="home_content_desc_pressure_arc">Pressure indicator</string>
+    <string name="home_a11y_pressure_value">Pressure %1$s %2$s</string>
+    <string name="home_a11y_altitude_value">Altitude %1$s %2$s</string>
     <string name="home_arc_weather_decor">Decorative trend glyph</string>
+    <string name="home_alt_stairs_decor">Altitude change indicator</string>
+    <string name="home_sensitivity_open">Altimeter sensitivity</string>
+    <string name="home_sensitivity_title">Altimeter sensitivity</string>
+    <string name="home_sensitivity_eco">Eco (green)</string>
+    <string name="home_sensitivity_active">Active (yellow)</string>
+    <string name="home_sensitivity_ra">RA (red)</string>
+    <string name="home_dev_quality_title">Dev quality: %1$s</string>
+    <string name="home_dev_show">Show</string>
+    <string name="home_dev_hide">Hide</string>
+    <string name="home_dev_quality_line1" formatted="false">jerk: %1$.2f m/s³ (threshold %2$.2f)</string>
+    <string name="home_dev_quality_line2">age: pressure %1$ds, altitude %2$ds</string>
+    <string name="home_dev_quality_line3">shock: %1$s, jerk hold: %2$d ms</string>
+    <string name="home_dev_quality_line4" formatted="false">raw pressure: %1$.3f hPa | mode(%3$s): %2$.3f %4$s</string>
+    <string name="home_dev_quality_line5" formatted="false">raw altitude: %1$.3f m | mode altitude(%3$s): %2$.3f m</string>
+    <string name="home_dev_quality_line6" formatted="false">delta mode-raw: pressure %1$.3f hPa | altitude %2$.3f m</string>
+    <string name="home_msl_source_open_meteo_badge">MSL source: Open‑Meteo internet data</string>
+    <string name="home_msl_source_metar_badge">MSL source: METAR</string>
+    <string name="home_msl_source_manual_badge">MSL source: manual input</string>
 
     <string name="calib_msl_title">MSL calibration</string>
     <string name="calib_msl_tab_manual">Manual</string>
@@ -42,6 +67,8 @@
     <string name="calib_use_location">Use device location</string>
     <string name="calib_fetch_open_meteo">Fetch Open‑Meteo</string>
     <string name="calib_fetch_metar">Fetch METAR</string>
+    <string name="calib_metar_nearest_title">Nearest airports</string>
+    <string name="calib_metar_recent_title">Recent ICAO</string>
     <string name="calib_icao_hint">ICAO (3–4)</string>
     <string name="calib_bad_coords">Invalid coordinates</string>
     <string name="calib_bad_icao">Enter ICAO 3–4 characters</string>

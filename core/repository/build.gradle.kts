@@ -19,6 +19,12 @@ android {
     kotlinOptions {
         jvmTarget = "17"
     }
+
+    testOptions {
+        unitTests.all {
+            it.useJUnitPlatform()
+        }
+    }
 }
 
 dependencies {
@@ -27,4 +33,5 @@ dependencies {
     implementation(project(":core:database"))
 
     implementation(libs.kotlinx.coroutines.android)
+    testImplementation(kotlin("test-junit5"))
 }

@@ -1,5 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <string name="recording_notification_title_mode">BarRa • %1$s</string>
+    <string name="recording_notification_text_mode">Сенсоры/лог активны • режим %1$s</string>
+    <string name="recording_notification_text_ra_timer">Режим RA • авто ECO через %1$s</string>
+    <string name="recording_notification_text_ra_confirmation">Режим RA • подтвердите за %1$s, иначе ECO</string>
+    <string name="recording_notification_mode_eco">ECO</string>
+    <string name="recording_notification_mode_alt">ALT</string>
+    <string name="recording_notification_mode_ra">RA</string>
+    <string name="recording_notification_big_eco">Режим ECO — сниженная частота опроса датчиков для экономии батареи. Запись барометра в фоне продолжается.\n\nНажмите, чтобы открыть BarRa.</string>
+    <string name="recording_notification_big_alt">Режим ALT — средняя частота обновления высоты и обработки.\n\nНажмите, чтобы открыть BarRa.</string>
+    <string name="recording_notification_big_ra_timer">Активен режим RA (rope active) — повышенная частота датчиков для экрана Ra.\n\nТаймер до автоматического перехода в ECO: %1$s\n\nЭтажи, цели и калибровка — на вкладке Ra. Нажмите уведомление, чтобы открыть приложение.</string>
+    <string name="recording_notification_big_ra_confirmation">Режим RA — требуется подтверждение.\n\nОсталось времени: %1$s\n\nБез подтверждения включится ECO. Нажмите, чтобы открыть BarRa.</string>
     <string name="nav_home">Главная</string>
     <string name="nav_rope">Верёвка</string>
     <string name="nav_log">Журнал</string>
@@ -8,4 +19,9 @@
     <string name="top_title_rope">Верёвка</string>
     <string name="top_title_log">Журнал</string>
     <string name="top_title_settings">Настройки</string>
+
+    <string name="top_theme_bp_label">BP</string>
+    <string name="top_theme_day">День</string>
+    <string name="top_theme_night">Ночь</string>
+    <string name="top_theme_blueprint">Чертёж</string>
 </resources>

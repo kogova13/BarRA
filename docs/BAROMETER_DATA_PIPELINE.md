@@ -18,12 +18,11 @@
 
 Режим задаётся **`Flow<PollingMode>`** из настроек. При смене режима поток пересоздаётся (**`flatMapLatest`**).
 
-Маппинг в микросекунды задержки (`SensorDelayMapper.kt`):
+Маппинг в микросекунды (`SensorDelayMapper.kt`):
 
-| `PollingMode` | Константа Android |
-|---------------|-------------------|
-| `LOW`         | `SENSOR_DELAY_NORMAL` |
-| `HIGH`        | `SENSOR_DELAY_GAME` |
+**Барометр** — `PollingMode.toSensorSamplingConfig()` (период + `maxReportLatencyUs` для batching), например **ROPE ~10 Гц** с `maxReportLatencyUs = 200_000`.
+
+**IMU** (отдельно) — `toMotionSamplingConfig()`: в PRECISION/ROPE типично **~50 Гц** (`samplingPeriodUs = 20_000`) с FIFO batching, чтобы jerk/shock считались с хорошим разрешением без пробуждения CPU на каждый сэмпл.
 
 Если барометра нет (`getDefaultSensor` вернул `null`), события не эмитятся.
 
@@ -36,18 +35,22 @@
 **`DefaultBarometerRepository`** подключает **`DefaultPressureFilter.filteredPressure`** к:
 
 - **`barometerDataSource.pressureReadings`**;
-- **`motionDataSource.motionSamples`** (акселерометр);
-- потокам настроек: порог шока, размер окна медианы, коэффициент IIR (**`SettingsRepository.settings`**).
+- **`motionDataSource.motionSamples`** (предпочтительно **linear acceleration**, иначе сырой акселерометр);
+- потокам настроек: порог шока, размер окна медианы, legacy **α** для Alt (**`SettingsRepository.settings`** — α сохранён для UI; ветка Alt использует Butterworth).
+
+**`DefaultPressureFilter`** эмитит **ровно один** отфильтрованный сэмпл **на каждый тик барометра**, подставляя **последний** доступный снимок motion (ускоренный IMU не дублирует давление в медиане).
 
 ### `RunningFilterPipeline`
 
-На каждую пару «давление + (опционально) движение» выполняется:
+На каждый баро-тик:
 
-1. **Шок** — по величине ускорения обновляется **`ShockContaminationTracker`**; выставляется флаг **`shockContaminated`** в результате.
-2. **Медиана** — **`MedianFilter.push(pressureHpa)`** по скользящему окну из настроек.
-3. **IIR** — **`IirLowPass.next(...)`** с параметром α из настроек.
+1. **Шок / джерк** — **`ShockContaminationTracker`** и **`JerkContaminationTracker`** (linear: норма + jerk по Z между тиками); флаг **`shockContaminated`**.
+2. **Медиана** — **`MedianFilter.push(pressureHpa)`** (окно из настроек, по умолчанию до **11**).
+3. **Alt-давление** — **Butterworth 2-го порядка** (`ButterworthBiquadLowpass2`) с адаптивной частотой среза от оценки частоты дискретизации барометра.
+4. **ARMA(1,1) на Δp** — `Arma11PressureInnovation`: инновация **ε** на первых разностях отфильтрованного Alt-давления (отбеливание остаточной автокорреляции); поле **`pressureDiffInnovationHpa`**. Абсолютное **`pressureHpa`** не заменяется инновацией.
+5. **Baro/погода** — **`BaroWeatherInputLimiter`** + медленный **`IirLowPass`**.
 
-Выход: **`FilteredPressureSample`** (timestamp, сглаженное давление, **`shockContaminated`**).
+Выход: **`FilteredPressureSample`** (timestamp, `pressureHpa`, `shockContaminated`, `baroWeatherPressureHpa`, `jerkMps3`, **`linearAccelZMps2`**, **`pressureDiffInnovationHpa`**).
 
 ### Публикация в репозитории
 
@@ -67,7 +70,7 @@
 
 ### Режим Rope
 
-Если в настройках включён **`ropeTrackingEnabled`**, для **`observeAltitudeForRopeDisplay()`** к высоте применяется дополнительное EMA-сглаживание; для главного экрана используется **`observeLiveAltitude()`** без этой ветки.
+Если включён **`ropeTrackingEnabled`**, для **`observeAltitudeForRopeDisplay()`** к высоте применяется EMA с коэффициентом **`ropeAltitudeDisplaySmoothingAlpha`** (настраивается в Настройки → Фильтры → Дополнительно); вертикальная скорость в этом потоке считается по сглаженной высоте. Главный экран по-прежнему использует **`observeLiveAltitude()`**; запись в **`raw_data`** идёт с «живой» высотой общего пайплайна.
 
 ---
 
@@ -146,7 +149,7 @@ FilteredPressureSample + CalibrationState
                                     ▼
 ┌─────────────────────────────────────────────────────────────────────────┐
 │  DefaultPressureFilter + RunningFilterPipeline                           │
-│  + motion (шок) + median + IIR → Flow<FilteredPressureSample>          │
+│  pressure-driven + motion + median + Butterworth(Alt) + ARMA(1,1) Δp + baro IIR │
 └───────────────┬───────────────────────────────┬───────────────────────┘
                 │                               │
                 │ shareIn                       │ combine + calibration

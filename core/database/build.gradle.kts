@@ -31,4 +31,5 @@ dependencies {
     kapt(libs.androidx.room.compiler)
 
     implementation(libs.kotlinx.coroutines.android)
+    api(libs.androidx.work.runtime.ktx)
 }

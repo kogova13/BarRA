@@ -18,11 +18,11 @@ rootProject.name = "BarRa"
 
 include(":app")
 include(":core:model")
-include(":core:sensor")
 include(":core:math")
+include(":core:sensor")
 include(":core:database")
-include(":core:repository")
 include(":core:datastore")
+include(":core:repository")
 include(":network")
 include(":feature:home")
 include(":feature:rope")

@@ -32,3 +32,52 @@ class ShockContaminationTracker(
         contaminatedUntilMillis = Long.MIN_VALUE
     }
 }
+
+/**
+ * Approximate jerk magnitude from acceleration magnitude timeline (m/s^3).
+ */
+fun jerkFromMagnitude(
+    prevMagnitudeMps2: Double?,
+    prevTimeMillis: Long?,
+    currentMagnitudeMps2: Double,
+    currentTimeMillis: Long,
+): Double {
+    if (prevMagnitudeMps2 == null || prevTimeMillis == null) return 0.0
+    val dtSec = (currentTimeMillis - prevTimeMillis).coerceAtLeast(1L) / 1000.0
+    return kotlin.math.abs(currentMagnitudeMps2 - prevMagnitudeMps2) / dtSec
+}
+
+/**
+ * Jerk on linear acceleration along device Z (m/s³) — preferred for tap / screen‑normal shocks.
+ */
+fun jerkFromLinearZ(
+    prevLinearZMps2: Double?,
+    prevTimeMillis: Long?,
+    currentLinearZMps2: Double,
+    currentTimeMillis: Long,
+): Double {
+    if (prevLinearZMps2 == null || prevTimeMillis == null) return 0.0
+    val dtSec = (currentTimeMillis - prevTimeMillis).coerceAtLeast(1L) / 1000.0
+    return kotlin.math.abs(currentLinearZMps2 - prevLinearZMps2) / dtSec
+}
+
+/**
+ * Marks samples contaminated after jerk spikes.
+ */
+class JerkContaminationTracker(
+    private val thresholdMps3: Double,
+    private val holdMillis: Long = 500L,
+) {
+    private var contaminatedUntilMillis: Long = Long.MIN_VALUE
+
+    fun step(timeMillis: Long, jerkMps3: Double): Boolean {
+        if (jerkMps3 >= thresholdMps3) {
+            contaminatedUntilMillis = timeMillis + holdMillis
+        }
+        return timeMillis <= contaminatedUntilMillis
+    }
+
+    fun reset() {
+        contaminatedUntilMillis = Long.MIN_VALUE
+    }
+}

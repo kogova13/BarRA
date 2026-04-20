@@ -11,6 +11,8 @@ interface PressureFilter {
         rawPressure: Flow<PressureReading>,
         motion: Flow<MotionSample>,
         shockThresholdMps2: Flow<Double>,
+        jerkThresholdMps3: Flow<Double>,
+        jerkHoldMillis: Flow<Int>,
         medianWindowSize: Flow<Int>,
         /** IIR α для ветки Alt (высота / движение). */
         iirAlpha: Flow<Double>,

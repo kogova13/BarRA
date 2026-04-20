@@ -1,7 +1,9 @@
 package com.barra.core.database
 
 import androidx.room.withTransaction
+import com.barra.core.math.analysisDurationMillisMinutes
 import com.barra.core.math.bucketMillisForAnalysisHours
+import com.barra.core.math.bucketMillisForAnalysisMinutes
 import com.barra.core.math.analysisDurationMillis
 import com.barra.core.model.ChartAggregatesRepository
 import com.barra.core.model.ChartBucket
@@ -17,9 +19,23 @@ class RoomChartAggregatesRepository(
     override suspend fun refreshAggregates(analysisWindowHours: Int, nowMillis: Long) {
         val fromMillis = nowMillis - analysisDurationMillis(analysisWindowHours)
         val bucket = bucketMillisForAnalysisHours(analysisWindowHours)
-        require(bucket > 0L)
+        refreshAggregatesInternal(fromMillis = fromMillis, toMillis = nowMillis, bucketMillis = bucket)
+    }
+
+    override suspend fun refreshAggregatesMinutes(analysisWindowMinutes: Int, nowMillis: Long) {
+        val fromMillis = nowMillis - analysisDurationMillisMinutes(analysisWindowMinutes)
+        val bucket = bucketMillisForAnalysisMinutes(analysisWindowMinutes)
+        refreshAggregatesInternal(fromMillis = fromMillis, toMillis = nowMillis, bucketMillis = bucket)
+    }
+
+    private suspend fun refreshAggregatesInternal(
+        fromMillis: Long,
+        toMillis: Long,
+        bucketMillis: Long,
+    ) {
+        require(bucketMillis > 0L)
         database.withTransaction {
-            aggregatedDao.deleteBucketsInRange(fromMillis, nowMillis)
+            aggregatedDao.deleteBucketsInRange(fromMillis, toMillis)
             val sql = """
                 INSERT INTO aggregated_data (
                     bucketStartMillis,
@@ -31,8 +47,8 @@ class RoomChartAggregatesRepository(
                     avgVerticalSpeedMps
                 )
                 SELECT
-                    (timestampMillis / $bucket) * $bucket,
-                    (timestampMillis / $bucket) * $bucket + $bucket - 1,
+                    (timestampMillis / $bucketMillis) * $bucketMillis,
+                    (timestampMillis / $bucketMillis) * $bucketMillis + $bucketMillis - 1,
                     AVG(filteredPressureHpa),
                     MIN(filteredPressureHpa),
                     MAX(filteredPressureHpa),
@@ -40,9 +56,9 @@ class RoomChartAggregatesRepository(
                     AVG(verticalSpeedMps)
                 FROM raw_data
                 WHERE timestampMillis >= ? AND timestampMillis < ?
-                GROUP BY (timestampMillis / $bucket) * $bucket
+                GROUP BY (timestampMillis / $bucketMillis) * $bucketMillis
             """.trimIndent()
-            database.openHelper.writableDatabase.execSQL(sql, arrayOf(fromMillis, nowMillis))
+            database.openHelper.writableDatabase.execSQL(sql, arrayOf(fromMillis, toMillis))
         }
     }
 

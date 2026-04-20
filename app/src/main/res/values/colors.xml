@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Level 1: reference (keep in sync with BarRaColorTokens.kt / BarRaRef) -->
+    <color name="ref_gray_10">#F8FAFC</color>
+    <color name="ref_gray_90">#1E1E1E</color>
+    <color name="ref_gray_100">#121212</color>
+    <color name="ref_blue_60">#0D6EFD</color>
+    <color name="ref_blue_80">#102A5C</color>
+    <color name="ref_blue_90">#081D4C</color>
+    <color name="ref_amber_50">#F59E0B</color>
+    <color name="ref_red_50">#EF4444</color>
+    <color name="ref_green_50">#10B981</color>
+
+    <!-- Level 2: semantic aliases for non-Compose code (notifications) -->
+    <color name="semantic_primary">@color/ref_amber_50</color>
+    <color name="semantic_secondary">@color/ref_blue_60</color>
+    <color name="semantic_error">@color/ref_red_50</color>
+    <color name="semantic_success">@color/ref_green_50</color>
+</resources>

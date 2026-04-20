@@ -20,6 +20,23 @@ fun relativeAltitudeMetersBarometric(referencePressureHpa: Double, currentPressu
  * Reference pressure (hPa) such that [relativeAltitudeMetersBarometric] against [currentPressureHpa]
  * equals [targetRelativeAltitudeMeters] (inverse of [relativeAltitudeMetersBarometric]).
  */
+/**
+ * ∂h/∂p at [currentPressureHpa] for [relativeAltitudeMetersBarometric] (meters per hPa).
+ * Negative: decreasing pressure increases reported altitude.
+ */
+fun relativeAltitudeMetersBarometricDerivativeWrtCurrentPressureHpa(
+    referencePressureHpa: Double,
+    currentPressureHpa: Double,
+): Double {
+    require(referencePressureHpa > 0.0 && currentPressureHpa > 0.0) {
+        "Pressures must be positive (reference=$referencePressureHpa, current=$currentPressureHpa)"
+    }
+    val ratio = currentPressureHpa / referencePressureHpa
+    val e = BarometricConstants.PRESSURE_EXPONENT
+    return -BarometricConstants.SCALE_HEIGHT_FACTOR * e *
+        ratio.pow(e - 1.0) / referencePressureHpa
+}
+
 fun referencePressureForRelativeAltitudeMeters(
     targetRelativeAltitudeMeters: Double,
     currentPressureHpa: Double,

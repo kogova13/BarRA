@@ -5,14 +5,30 @@
     <string name="recording_notification_channel_description">Keeps barometer logging while the app is in the background</string>
     <string name="recording_notification_title">BarRa recording</string>
     <string name="recording_notification_text">Sensors and log pipeline are active</string>
+    <string name="recording_notification_title_mode">BarRa • %1$s</string>
+    <string name="recording_notification_text_mode">Sensors/log active • %1$s mode</string>
+    <string name="recording_notification_text_ra_timer">RA mode • auto ECO in %1$s</string>
+    <string name="recording_notification_text_ra_confirmation">RA mode • confirm in %1$s or ECO</string>
+    <string name="recording_notification_mode_eco">ECO</string>
+    <string name="recording_notification_mode_alt">ALT</string>
+    <string name="recording_notification_mode_ra">RA</string>
     <string name="recording_notification_stop">Stop</string>
+    <string name="recording_notification_big_eco">ECO mode — lower sensor rate to save battery. Barometer logging continues in the background.\n\nTap to open BarRa.</string>
+    <string name="recording_notification_big_alt">ALT mode — medium update rate for altitude and related processing.\n\nTap to open BarRa.</string>
+    <string name="recording_notification_big_ra_timer">Rope active (RA) is on — high-rate sensors for the Ra screen.\n\nTimer until auto switch to ECO: %1$s\n\nUse the Ra tab for floors, targets, and calibration. Tap this notification to open the app.</string>
+    <string name="recording_notification_big_ra_confirmation">Rope active (RA) — confirmation required.\n\nTime left to confirm: %1$s\n\nIf you do not confirm, the app will switch to ECO. Tap to open BarRa.</string>
 
     <string name="nav_home">Home</string>
-    <string name="nav_rope">Rope</string>
+    <string name="nav_rope">Ra</string>
     <string name="nav_log">Log</string>
     <string name="nav_settings">Settings</string>
     <string name="top_title_home">BarRa</string>
-    <string name="top_title_rope">Rope</string>
+    <string name="top_title_rope">Ra</string>
     <string name="top_title_log">Log</string>
     <string name="top_title_settings">Settings</string>
+
+    <string name="top_theme_bp_label">BP</string>
+    <string name="top_theme_day">Day</string>
+    <string name="top_theme_night">Night</string>
+    <string name="top_theme_blueprint">Blueprint</string>
 </resources>

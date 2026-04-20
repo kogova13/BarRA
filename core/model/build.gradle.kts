@@ -8,10 +8,4 @@ kotlin {
 
 dependencies {
     implementation(libs.kotlinx.coroutines.core)
-
-    testImplementation(kotlin("test-junit5"))
-}
-
-tasks.test {
-    useJUnitPlatform()
 }

@@ -5,6 +5,7 @@
     <string name="settings_theme_light">Светлая</string>
     <string name="settings_theme_dark">Тёмная</string>
     <string name="settings_theme_system">Как в системе</string>
+    <string name="settings_theme_engineering">Инженерный</string>
     <string name="settings_dynamic_colors">Динамические цвета</string>
     <string name="settings_dynamic_colors_sub">Цвета обоев (Android 12+)</string>
     <string name="settings_dynamic_colors_unsupported">Нужен Android 12 или новее</string>
@@ -25,14 +26,39 @@
     <string name="unit_inhg">д. рт.ст.</string>
     <string name="unit_m">м</string>
     <string name="unit_ft">фт</string>
-    <string name="settings_sensors">Датчики</string>
-    <string name="settings_polling">Опрос</string>
-    <string name="polling_low">Низкий</string>
-    <string name="polling_high">Высокий</string>
+    <string name="settings_power">Режимы питания</string>
+    <string name="settings_power_mode">Текущий глобальный энергорежим</string>
+    <string name="settings_power_timers_title">Таймеры режимов питания</string>
+    <string name="settings_power_timers_sub">Напоминания, таймаут подтверждения и фоновый трекинг</string>
+    <string name="settings_power_alt_reminder">Интервал напоминания ALT_MEDIUM</string>
+    <string name="settings_power_rope_reminder">Интервал напоминания ROPE_ACTIVE</string>
+    <string name="settings_power_confirm_timeout">Таймаут подтверждения напоминания</string>
+    <string name="settings_power_rope_short_session">Длительность Rope по короткому P3</string>
+    <string name="settings_power_rope_quick_durations">Быстрые длительности для долгого P3</string>
+    <string name="settings_target_sound_mode">Режим индикации цели</string>
+    <string name="settings_target_voice_units">Голосовые подсказки</string>
+    <string name="settings_target_voice_floor_step">Шаг озвучки этажей</string>
+    <string name="settings_target_thresholds">Пороги цели</string>
+    <string name="settings_target_arrival_threshold">Порог "на месте"</string>
+    <string name="settings_target_voice_units_distance">В метрах</string>
+    <string name="settings_target_voice_units_floors">В этажах</string>
+    <string name="settings_target_voice_floor_step_each">Каждый этаж</string>
+    <string name="settings_target_voice_floor_step_second">Каждый 2-й</string>
+    <string name="settings_target_voice_floor_step_third">Каждый 3-й</string>
+    <string name="target_sound_voice">Голос</string>
+    <string name="target_sound_beep">Писк</string>
+    <string name="target_sound_off">Выкл</string>
+    <string name="power_mode_eco">ECO</string>
+    <string name="power_mode_alt_medium">ALT medium</string>
+    <string name="power_mode_rope_active">Rope active</string>
+    <string name="settings_bg_tracking_eco">Погодный трекинг 24/7 (eco)</string>
+    <string name="settings_bg_tracking_eco_sub">Лёгкое фоновое обновление baro/alt с низким расходом батареи.</string>
     <string name="settings_trends_chart">Тренды и график</string>
     <string name="settings_trends_chart_sub">Интервал графика и тренда на главном (часы)</string>
     <string name="settings_filters_row_title">Фильтры датчиков</string>
-    <string name="settings_filters_row_sub">Медиана, IIR, шок, сглаживание Baro</string>
+    <string name="settings_filters_row_sub">Фильтры RA: медиана, IIR, шок, сглаживание Baro</string>
+    <string name="settings_show">Показать</string>
+    <string name="settings_hide">Скрыть</string>
     <string name="settings_advanced_row_title">Дополнительно (тесты)</string>
     <string name="settings_advanced_row_sub">Доп. сглаживание отображаемой высоты</string>
     <string name="filters_title">Фильтры датчиков</string>
@@ -47,9 +73,53 @@
     <string name="filters_baro_freeze_moving">Замораживать вход Baro при движении</string>
     <string name="filters_baro_freeze_moving_sub">Держать последнее значение, пока устройство не успокоится (меньше артефактов в движении).</string>
     <string name="filters_baro_moving_slope_factor">Множитель наклона в движении = %1$.2f (× max |dP/dt|)</string>
+    <string name="filters_ra_rope_freeze_ms">RA freeze после тапа/скачка (мс)</string>
+    <string name="filters_ra_spike_vs">Порог |vs| для anti-shock freeze (м/с)</string>
+    <string name="filters_ra_zupt_linz_var">ZUPT покой: max Var(linZ) (м²/с⁴); ниже — строже, меньше ложного ZUPT</string>
+    <string name="filters_ra_zupt_hold_ms">ZUPT удержание покоя (мс до nudge v=0)</string>
+    <string name="filters_ra_zupt_meas_rv">Дисперсия псевдо-изм. v=0 (м²/с²); ниже — мягче</string>
+    <string name="filters_ra_jerk_r_alpha">Масштаб jerk→R (× Var(jerk)); ниже — меньше подавления баро от шума IMU</string>
+    <string name="filters_ra_shock_r_max">Калман R: макс. множитель jerk/shock (потолок для 1+α·Var(jerk)); ниже — больше доверия баро при вибрации</string>
+    <string name="filters_ra_shock_r_moderate">Калман R: множитель при «средней» инновации в шоке IMU</string>
+    <string name="filters_ra_burst_r_max">Калман R: множитель при pressure-burst (сильное недоверие к баро)</string>
+    <string name="filters_ra_burst_r_taper">Калман R: ослабление burst при большой |инновации| (реальный подъём); не выше burst max</string>
+    <string name="filters_ra_pressure_spike_jump">Скачок медианы (м) для pressure-spike tap-ignore</string>
+    <string name="filters_ra_pressure_spike_ignore_ms">Доп. длительность tap-ignore после скачка (мс)</string>
+    <string name="filters_ra_strict_realtime">RA strict realtime (без freeze)</string>
+    <string name="filters_ra_strict_realtime_sub">Полностью отключает anti-shock freeze. Оставляет только Калман и clamp покоя для A/B сравнения.</string>
+    <string name="filters_presets_title">Пресеты</string>
+    <string name="filters_preset_balanced">Сбалансированный</string>
+    <string name="filters_preset_smooth">Плавный</string>
+    <string name="filters_preset_responsive">Быстрый</string>
+    <string name="filters_preset_eco">Eco-friendly</string>
+    <string name="filters_profiles_title">Пресеты режимов (ECO / ALT / RA)</string>
+    <string name="filters_profile_hint_eco">ECO: тренд погоды с минимальным расходом батареи</string>
+    <string name="filters_profile_hint_alt">ALT: пешее/лифтовое движение с балансом плавности и отклика</string>
+    <string name="filters_profile_hint_ra">RA: верёвка/лифт с защитой от тапов и кратких ударов</string>
+    <string name="filters_ra_test_presets_title">Тест-пресеты RA (подбор баланса)</string>
+    <string name="filters_ra_test_presets_hint">Промышленные спусковые устройства часто до ~2.0 м/с макс. скорости спуска — держите градиентный кламп и родственные лимиты не ниже этого коридора, иначе картинка будет «ломаться». Для диагностики начните с Strict realtime, затем сбалансированный / верёвочный пресет.</string>
+    <string name="filters_ra_test_balanced">1 · Сбалансированный</string>
+    <string name="filters_ra_test_rope_yoyo">2 · Верёвка / йо-йо</string>
+    <string name="filters_ra_test_lift">3 · Лифт / быстро</string>
+    <string name="filters_ra_test_aggressive">4 · Подавление шума</string>
+    <string name="filters_ra_test_screen_taps">5 · Тапы по экрану</string>
+    <string name="filters_ra_test_strict">6 · Strict RT диагностика</string>
+    <string name="filters_ra_post_kalman_shock_step">Базовый шаг Post-Kalman при шоке/бурсте (м/тик) = %1$.3f — масштабируется по ярусу инновации</string>
+    <string name="filters_save_profile">Сохранить текущий advanced-профиль</string>
+    <string name="filters_restore_profile">Применить сохраненный профиль</string>
+    <string name="filters_reset_defaults">Сбросить advanced-фильтры к базовым</string>
     <string name="content_desc_back">Назад</string>
     <string name="advanced_title">Дополнительно</string>
-    <string name="advanced_subtitle">EMA по отображаемой высоте (м), только UI. α = 1 — без доп. сглаживания; меньше — плавнее.</string>
+    <string name="advanced_subtitle">EMA по отображаемой высоте (м), только UI. α = 1 — без доп. сглаживания; меньше — плавнее. Третий ползунок — для экрана Rope при включённом режиме слежения.</string>
     <string name="advanced_baro_ema">Режим Baro — подпись высоты α = %1$.2f</string>
     <string name="advanced_alt_ema">Режим Alt — крупная высота α = %1$.2f</string>
+    <string name="advanced_rope_vs_thr">RA порог покоя |vs| = %1$.2f м/с</string>
+    <string name="advanced_rope_clamp_m">RA clamp в покое = ±%1$.2f м</string>
+    <string name="advanced_rope_floor_debounce_ms">RA debounce этажа = %1$d мс</string>
+    <string name="advanced_rope_alarm_debounce_ms">RA anti-flap сигнала = %1$d мс</string>
+    <string name="advanced_rope_post_calibrate_lock_ms">RA lock этажа после калибровки = %1$d мс</string>
+    <string name="advanced_rope_shock_freeze_ms">RA anti-shock freeze = %1$d мс</string>
+    <string name="advanced_rope_spike_vs_threshold_mps">RA порог всплеска |vs| = %1$.2f м/с</string>
+    <string name="advanced_rope_reset_defaults">Сбросить RA-тюнинг по умолчанию</string>
+    <string name="advanced_reset_all_defaults">Сбросить все advanced-настройки</string>
 </resources>
